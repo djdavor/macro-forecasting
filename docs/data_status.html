@@ -1,0 +1,1164 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Data status - Macro forecasting lab</title>
+<script src="assets/plotly.min.js"></script>
+<script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'}};</script>
+<script async src="assets/tex-svg.js"></script>
+<style>
+body{font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;margin:0;color:#1d2733;background:#fafbfc}
+header{background:#1f3b57;color:#fff;padding:10px 24px;position:sticky;top:0;z-index:10}
+header a{color:#dfe8f1;margin-right:16px;text-decoration:none;font-size:14px}header a.on{color:#fff;font-weight:600;border-bottom:2px solid #d1495b}
+.sub{background:#eef2f6;padding:8px 24px;font-size:13px}.sub a{margin-right:14px;color:#1f3b57}.sub a.on{font-weight:700}
+main{max-width:1250px;margin:0 auto;padding:16px 24px 60px}
+h1{font-size:30px;margin:12px 0 4px}h3{margin-top:22px}
+.caption{color:#5b6b7c;font-size:13px}.caption p{margin:4px 0}
+.banner{background:#fff6e5;border:1px solid #f0d9a8;padding:8px 12px;border-radius:6px;font-size:13px;margin:10px 0}
+.settings{background:#f1f4f7;border-radius:6px;padding:8px 12px;margin:10px 0;font-size:13px;display:flex;flex-wrap:wrap;gap:4px 18px}
+.widget{font-size:13px;margin:2px 0}.widget span{color:#5b6b7c}
+.tabbar{display:flex;flex-wrap:wrap;border-bottom:1px solid #d5dde5;margin:12px 0}
+.tab{background:none;border:none;padding:8px 12px;cursor:pointer;font-size:14px;color:#33475b}
+.tab.active{color:#d1495b;border-bottom:2px solid #d1495b;font-weight:600}
+.cols{display:flex;gap:20px;flex-wrap:wrap}.col{flex:1;min-width:320px}
+details{background:#fff;border:1px solid #e1e7ee;border-radius:6px;padding:6px 14px;margin:8px 0}
+summary{cursor:pointer;font-weight:600;font-size:14px}
+.tblwrap{overflow-x:auto;margin:6px 0 14px}table{border-collapse:collapse;font-size:12.5px;background:#fff}
+th,td{border-bottom:1px solid #e6ebf0;padding:4px 10px;text-align:right}th{background:#f3f6f9}
+.box{padding:8px 12px;border-radius:6px;margin:8px 0;font-size:13px}.info{background:#eaf3fb}.warn{background:#fff6e5}.err{background:#fdecee}
+.metric{display:inline-block;margin-right:30px}.ml{font-size:13px;color:#5b6b7c}.mv{font-size:28px}.md2{font-size:13px;color:#2a9d8f}
+.chart{background:#fff;margin:6px 0}
+hr{border:none;border-top:1px solid #dde3e9;margin:22px 0 8px}
+</style><script>
+function showTab(g,i,b){var k=0,p;while((p=document.getElementById(g+'-'+k))){p.style.display=(k==i)?'block':'none';k++;}
+var bs=b.parentNode.children;for(var j=0;j<bs.length;j++)bs[j].classList.remove('active');b.classList.add('active');
+var pane=document.getElementById(g+'-'+i);pane.querySelectorAll('.js-plotly-plot').forEach(function(d){Plotly.Plots.resize(d);});
+if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([pane]);}
+</script></head><body><header><a href="index.html" class="">Overview</a><a href="growth.html" class="">Growth</a><a href="inflation.html" class="">Inflation</a><a href="rates.html" class="">Rates and markets</a><a href="policy.html" class="">Central bank policy</a><a href="fiscal.html" class="">Fiscal policy</a><a href="scenarios.html" class="">Macro scenarios</a><a href="trends.html" class="">Structural trends</a><a href="papers.html" class="">Papers</a><a href="data_status.html" class="on">Data status</a></header><main>
+<div class="banner">Static version with the default settings (exported 2026-12-09 09:51 UTC; data snapshot 2026-12-09T08:11).
+For the interactive app with sliders and back-tests, run <code>streamlit run app/main.py</code> (see the README).</div>
+<h1>Data status</h1><div class="caption"><p>All series in config/catalog.yaml, with the result of the last download. Update the data with <code>python scripts/fetch_data.py</code> (all) or <code>python scripts/fetch_data.py &lt;id&gt; ...</code>.</p></div><div class="md"><p>Snapshot updated: 2026-12-09T08:11:26+00:00. 101 of 101 series available.</p></div><div class="tblwrap"><table class="dataframe tbl">
+  <thead>
+    <tr style="text-align: right;">
+      <th>id</th>
+      <th>label</th>
+      <th>provider</th>
+      <th>key</th>
+      <th>ok</th>
+      <th>last observation</th>
+      <th>rows</th>
+      <th>downloaded</th>
+      <th>error</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>us_gdp</td>
+      <td>US real GDP</td>
+      <td>U.S. Bureau of Economic Analysis via FRED</td>
+      <td>GDPC1</td>
+      <td>True</td>
+      <td>2026-07-01</td>
+      <td>319</td>
+      <td>2026-12-09T07:45</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>us_gdp_pot</td>
+      <td>US real potential GDP</td>
+      <td>Congressional Budget Office via FRED</td>
+      <td>GDPPOT</td>
+      <td>True</td>
+      <td>2036-10-01</td>
+      <td>352</td>
+      <td>2026-12-09T07:45</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>us_cpi</td>
+      <td>US CPI, all items</td>
+      <td>U.S. Bureau of Labor Statistics via FRED</td>
+      <td>CPIAUCSL</td>
+      <td>True</td>
+      <td>2026-10-01</td>
+      <td>957</td>
+      <td>2026-12-09T07:45</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>us_core_pce</td>
+      <td>US core PCE price index</td>
+      <td>U.S. Bureau of Economic Analysis via FRED</td>
+      <td>PCEPILFE</td>
+      <td>True</td>
+      <td>2026-10-01</td>
+      <td>814</td>
+      <td>2026-12-09T07:45</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>us_unemp</td>
+      <td>US unemployment rate</td>
+      <td>U.S. Bureau of Labor Statistics via FRED</td>
+      <td>UNRATE</td>
+      <td>True</td>
+      <td>2026-11-01</td>
+      <td>946</td>
+      <td>2026-12-09T07:45</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>us_nrou</td>
+      <td>US natural rate of unemployment (CBO)</td>
+      <td>Congressional Budget Office via FRED</td>
+      <td>NROU</td>
+      <td>True</td>
+      <td>2036-10-01</td>
+      <td>352</td>
+      <td>2026-12-09T07:45</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>us_ffr</td>
+      <td>Effective federal funds rate</td>
+      <td>Board of Governors of the Federal Reserve System via FRED</td>
+      <td>FEDFUNDS</td>
+      <td>True</td>
+      <td>2026-11-01</td>
+      <td>869</td>
+      <td>2026-12-09T07:45</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>us_ffr_upper</td>
+      <td>Fed funds target range, upper limit</td>
+      <td>Board of Governors of the Federal Reserve System via FRED</td>
+      <td>DFEDTARU</td>
+      <td>True</td>
+      <td>2026-12-08</td>
+      <td>6567</td>
+      <td>2026-12-09T07:45</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>us_be10</td>
+      <td>US 10-year breakeven inflation</td>
+      <td>Federal Reserve Bank of St. Louis (FRED)</td>
+      <td>T10YIE</td>
+      <td>True</td>
+      <td>2026-12-08</td>
+      <td>5987</td>
+      <td>2026-12-09T07:45</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>us_baa</td>
+      <td>Moody's Baa corporate yield minus 10y Treasury</td>
+      <td>Moody's via FRED</td>
+      <td>BAA10Y</td>
+      <td>True</td>
+      <td>2026-12-07</td>
+      <td>10232</td>
+      <td>2026-12-09T07:45</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>us_vix</td>
+      <td>CBOE VIX</td>
+      <td>Chicago Board Options Exchange via FRED</td>
+      <td>VIXCLS</td>
+      <td>True</td>
+      <td>2026-12-07</td>
+      <td>9333</td>
+      <td>2026-12-09T07:45</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>us_nfci</td>
+      <td>Chicago Fed National Financial Conditions Index</td>
+      <td>Federal Reserve Bank of Chicago via FRED</td>
+      <td>NFCI</td>
+      <td>True</td>
+      <td>2026-11-27</td>
+      <td>2917</td>
+      <td>2026-12-09T07:45</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>us_eurusd</td>
+      <td>USD per EUR</td>
+      <td>Board of Governors of the Federal Reserve System via FRED</td>
+      <td>DEXUSEU</td>
+      <td>True</td>
+      <td>2026-12-04</td>
+      <td>7002</td>
+      <td>2026-12-09T07:45</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>us_debt</td>
+      <td>US federal debt</td>
+      <td>U.S. Office of Management and Budget / FRB St. Louis via FRED</td>
+      <td>GFDEGDQ188S</td>
+      <td>True</td>
+      <td>2026-04-01</td>
+      <td>242</td>
+      <td>2026-12-09T07:45</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>us_sp500</td>
+      <td>S&amp;P 500 index</td>
+      <td>S&amp;P Dow Jones Indices via FRED</td>
+      <td>SP500</td>
+      <td>True</td>
+      <td>2026-12-07</td>
+      <td>2512</td>
+      <td>2026-12-09T07:45</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>us_mich</td>
+      <td>U. Michigan 1-year inflation expectations</td>
+      <td>University of Michigan via FRED</td>
+      <td>MICH</td>
+      <td>True</td>
+      <td>2026-10-01</td>
+      <td>586</td>
+      <td>2026-12-09T07:45</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>us_tp10</td>
+      <td>10-year term premium (Kim-Wright)</td>
+      <td>Board of Governors of the Federal Reserve System via FRED</td>
+      <td>THREEFYTP10</td>
+      <td>True</td>
+      <td>2026-11-27</td>
+      <td>9212</td>
+      <td>2026-12-09T07:45</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>ch_gdp</td>
+      <td>Switzerland real GDP</td>
+      <td>Eurostat via FRED</td>
+      <td>CLVMNACSCAB1GQCH</td>
+      <td>True</td>
+      <td>2026-04-01</td>
+      <td>126</td>
+      <td>2026-12-09T07:45</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>us_y0.25</td>
+      <td>US Treasury yield 0.25y (constant maturity)</td>
+      <td>Board of Governors of the Federal Reserve System (H.15) via FRED</td>
+      <td>DGS3MO</td>
+      <td>True</td>
+      <td>2026-12-07</td>
+      <td>11315</td>
+      <td>2026-12-09T07:45</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>us_y0.5</td>
+      <td>US Treasury yield 0.5y (constant maturity)</td>
+      <td>Board of Governors of the Federal Reserve System (H.15) via FRED</td>
+      <td>DGS6MO</td>
+      <td>True</td>
+      <td>2026-12-07</td>
+      <td>11315</td>
+      <td>2026-12-09T07:45</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>us_y1</td>
+      <td>US Treasury yield 1y (constant maturity)</td>
+      <td>Board of Governors of the Federal Reserve System (H.15) via FRED</td>
+      <td>DGS1</td>
+      <td>True</td>
+      <td>2026-12-07</td>
+      <td>16217</td>
+      <td>2026-12-09T07:45</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>us_y2</td>
+      <td>US Treasury yield 2y (constant maturity)</td>
+      <td>Board of Governors of the Federal Reserve System (H.15) via FRED</td>
+      <td>DGS2</td>
+      <td>True</td>
+      <td>2026-12-07</td>
+      <td>12625</td>
+      <td>2026-12-09T07:45</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>us_y3</td>
+      <td>US Treasury yield 3y (constant maturity)</td>
+      <td>Board of Governors of the Federal Reserve System (H.15) via FRED</td>
+      <td>DGS3</td>
+      <td>True</td>
+      <td>2026-12-07</td>
+      <td>16217</td>
+      <td>2026-12-09T07:45</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>us_y5</td>
+      <td>US Treasury yield 5y (constant maturity)</td>
+      <td>Board of Governors of the Federal Reserve System (H.15) via FRED</td>
+      <td>DGS5</td>
+      <td>True</td>
+      <td>2026-12-07</td>
+      <td>16217</td>
+      <td>2026-12-09T07:45</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>us_y7</td>
+      <td>US Treasury yield 7y (constant maturity)</td>
+      <td>Board of Governors of the Federal Reserve System (H.15) via FRED</td>
+      <td>DGS7</td>
+      <td>True</td>
+      <td>2026-12-07</td>
+      <td>14347</td>
+      <td>2026-12-09T07:45</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>us_y10</td>
+      <td>US Treasury yield 10y (constant maturity)</td>
+      <td>Board of Governors of the Federal Reserve System (H.15) via FRED</td>
+      <td>DGS10</td>
+      <td>True</td>
+      <td>2026-12-07</td>
+      <td>16217</td>
+      <td>2026-12-09T07:45</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>us_y20</td>
+      <td>US Treasury yield 20y (constant maturity)</td>
+      <td>Board of Governors of the Federal Reserve System (H.15) via FRED</td>
+      <td>DGS20</td>
+      <td>True</td>
+      <td>2026-12-07</td>
+      <td>14528</td>
+      <td>2026-12-09T07:45</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>us_y30</td>
+      <td>US Treasury yield 30y (constant maturity)</td>
+      <td>Board of Governors of the Federal Reserve System (H.15) via FRED</td>
+      <td>DGS30</td>
+      <td>True</td>
+      <td>2026-12-07</td>
+      <td>12447</td>
+      <td>2026-12-09T07:45</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>ea_gdp</td>
+      <td>Euro area 20 real GDP</td>
+      <td>Eurostat, quarterly national accounts</td>
+      <td>namq_10_gdp</td>
+      <td>True</td>
+      <td>2026-07-01</td>
+      <td>127</td>
+      <td>2026-12-09T08:11</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>ea_hicp</td>
+      <td>Euro area HICP, overall index</td>
+      <td>European Central Bank, ECB Data Portal</td>
+      <td>HICP/M.U2.N.000000.4D0.INX</td>
+      <td>True</td>
+      <td>2026-11-01</td>
+      <td>371</td>
+      <td>2026-12-09T07:45</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>ea_hicp_yoy</td>
+      <td>Euro area HICP inflation</td>
+      <td>European Central Bank, ECB Data Portal</td>
+      <td>HICP/M.U2.N.000000.4D0.ANR</td>
+      <td>True</td>
+      <td>2026-11-01</td>
+      <td>359</td>
+      <td>2026-12-09T07:45</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>ea_core_yoy</td>
+      <td>Euro area HICP excl. energy and food</td>
+      <td>European Central Bank, ECB Data Portal</td>
+      <td>HICP/M.U2.N.XEF000.4D0.ANR</td>
+      <td>True</td>
+      <td>2026-11-01</td>
+      <td>359</td>
+      <td>2026-12-09T07:46</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>ea_unemp</td>
+      <td>Euro area unemployment rate</td>
+      <td>European Central Bank, ECB Data Portal</td>
+      <td>LFSI/M.I9.S.UNEHRT.TOTAL0.15_74.T</td>
+      <td>True</td>
+      <td>2026-10-01</td>
+      <td>322</td>
+      <td>2026-12-09T07:46</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>ea_dfr</td>
+      <td>ECB deposit facility rate</td>
+      <td>European Central Bank, ECB Data Portal</td>
+      <td>FM/D.U2.EUR.4F.KR.DFR.LEV</td>
+      <td>True</td>
+      <td>2026-12-09</td>
+      <td>10205</td>
+      <td>2026-12-09T07:46</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>ea_mro</td>
+      <td>ECB main refinancing rate</td>
+      <td>European Central Bank, ECB Data Portal</td>
+      <td>FM/D.U2.EUR.4F.KR.MRR_FR.LEV</td>
+      <td>True</td>
+      <td>2026-12-09</td>
+      <td>7174</td>
+      <td>2026-12-09T07:46</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>ea_euribor3m</td>
+      <td>3-month Euribor</td>
+      <td>European Central Bank, ECB Data Portal</td>
+      <td>FM/M.U2.EUR.RT.MM.EURIBOR3MD_.HSTA</td>
+      <td>True</td>
+      <td>2026-11-01</td>
+      <td>395</td>
+      <td>2026-12-09T07:46</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>ea_ciss</td>
+      <td>Euro area CISS (systemic stress)</td>
+      <td>European Central Bank, ECB Data Portal</td>
+      <td>CISS/D.U2.Z0Z.4F.EC.SS_CIN.IDX</td>
+      <td>True</td>
+      <td>2026-12-04</td>
+      <td>12250</td>
+      <td>2026-12-09T07:47</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>ea_eurchf</td>
+      <td>CHF per EUR</td>
+      <td>European Central Bank, ECB Data Portal</td>
+      <td>EXR/M.CHF.EUR.SP00.A</td>
+      <td>True</td>
+      <td>2026-11-01</td>
+      <td>335</td>
+      <td>2026-12-09T07:47</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>ea_debt_q</td>
+      <td>Euro area government debt (Maastricht)</td>
+      <td>European Central Bank, ECB Data Portal</td>
+      <td>GFS/Q.N.I9.W0.S13.S1.C.L.LE.GD.T._Z.XDC_R_B1GQ_CY._T.F.V.N._T</td>
+      <td>True</td>
+      <td>2026-04-01</td>
+      <td>106</td>
+      <td>2026-12-09T07:47</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>ea_y0.25</td>
+      <td>Euro area AAA government spot rate 3M</td>
+      <td>European Central Bank, ECB Data Portal (euro area yield curves)</td>
+      <td>YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_3M</td>
+      <td>True</td>
+      <td>2026-12-07</td>
+      <td>5690</td>
+      <td>2026-12-09T07:47</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>ea_y0.5</td>
+      <td>Euro area AAA government spot rate 6M</td>
+      <td>European Central Bank, ECB Data Portal (euro area yield curves)</td>
+      <td>YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_6M</td>
+      <td>True</td>
+      <td>2026-12-07</td>
+      <td>5690</td>
+      <td>2026-12-09T07:47</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>ea_y1</td>
+      <td>Euro area AAA government spot rate 1Y</td>
+      <td>European Central Bank, ECB Data Portal (euro area yield curves)</td>
+      <td>YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_1Y</td>
+      <td>True</td>
+      <td>2026-12-07</td>
+      <td>5690</td>
+      <td>2026-12-09T07:47</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>ea_y2</td>
+      <td>Euro area AAA government spot rate 2Y</td>
+      <td>European Central Bank, ECB Data Portal (euro area yield curves)</td>
+      <td>YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_2Y</td>
+      <td>True</td>
+      <td>2026-12-07</td>
+      <td>5690</td>
+      <td>2026-12-09T07:48</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>ea_y3</td>
+      <td>Euro area AAA government spot rate 3Y</td>
+      <td>European Central Bank, ECB Data Portal (euro area yield curves)</td>
+      <td>YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_3Y</td>
+      <td>True</td>
+      <td>2026-12-07</td>
+      <td>5690</td>
+      <td>2026-12-09T07:48</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>ea_y5</td>
+      <td>Euro area AAA government spot rate 5Y</td>
+      <td>European Central Bank, ECB Data Portal (euro area yield curves)</td>
+      <td>YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_5Y</td>
+      <td>True</td>
+      <td>2026-12-07</td>
+      <td>5690</td>
+      <td>2026-12-09T07:48</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>ea_y7</td>
+      <td>Euro area AAA government spot rate 7Y</td>
+      <td>European Central Bank, ECB Data Portal (euro area yield curves)</td>
+      <td>YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_7Y</td>
+      <td>True</td>
+      <td>2026-12-07</td>
+      <td>5690</td>
+      <td>2026-12-09T07:48</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>ea_y10</td>
+      <td>Euro area AAA government spot rate 10Y</td>
+      <td>European Central Bank, ECB Data Portal (euro area yield curves)</td>
+      <td>YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_10Y</td>
+      <td>True</td>
+      <td>2026-12-07</td>
+      <td>5690</td>
+      <td>2026-12-09T07:48</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>ea_y15</td>
+      <td>Euro area AAA government spot rate 15Y</td>
+      <td>European Central Bank, ECB Data Portal (euro area yield curves)</td>
+      <td>YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_15Y</td>
+      <td>True</td>
+      <td>2026-12-07</td>
+      <td>5690</td>
+      <td>2026-12-09T07:49</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>ea_y20</td>
+      <td>Euro area AAA government spot rate 20Y</td>
+      <td>European Central Bank, ECB Data Portal (euro area yield curves)</td>
+      <td>YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_20Y</td>
+      <td>True</td>
+      <td>2026-12-07</td>
+      <td>5690</td>
+      <td>2026-12-09T07:49</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>ea_y30</td>
+      <td>Euro area AAA government spot rate 30Y</td>
+      <td>European Central Bank, ECB Data Portal (euro area yield curves)</td>
+      <td>YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_30Y</td>
+      <td>True</td>
+      <td>2026-12-07</td>
+      <td>5690</td>
+      <td>2026-12-09T07:50</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>de_y10</td>
+      <td>DE 10-year government bond yield (convergence criterion)</td>
+      <td>European Central Bank, ECB Data Portal</td>
+      <td>IRS/M.DE.L.L40.CI.0000.EUR.N.Z</td>
+      <td>True</td>
+      <td>2026-10-01</td>
+      <td>442</td>
+      <td>2026-12-09T07:50</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>fr_y10</td>
+      <td>FR 10-year government bond yield (convergence criterion)</td>
+      <td>European Central Bank, ECB Data Portal</td>
+      <td>IRS/M.FR.L.L40.CI.0000.EUR.N.Z</td>
+      <td>True</td>
+      <td>2026-10-01</td>
+      <td>490</td>
+      <td>2026-12-09T07:50</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>it_y10</td>
+      <td>IT 10-year government bond yield (convergence criterion)</td>
+      <td>European Central Bank, ECB Data Portal</td>
+      <td>IRS/M.IT.L.L40.CI.0000.EUR.N.Z</td>
+      <td>True</td>
+      <td>2026-10-01</td>
+      <td>428</td>
+      <td>2026-12-09T07:51</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>es_y10</td>
+      <td>ES 10-year government bond yield (convergence criterion)</td>
+      <td>European Central Bank, ECB Data Portal</td>
+      <td>IRS/M.ES.L.L40.CI.0000.EUR.N.Z</td>
+      <td>True</td>
+      <td>2026-10-01</td>
+      <td>420</td>
+      <td>2026-12-09T07:51</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>spf_hicp_2026</td>
+      <td>ECB SPF: HICP inflation, forecast for 2026</td>
+      <td>European Central Bank, Survey of Professional Forecasters</td>
+      <td>SPF/Q.U2.HICP.POINT.2026.Q.AVG</td>
+      <td>True</td>
+      <td>2026-10-01</td>
+      <td>16</td>
+      <td>2026-12-09T07:51</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>spf_hicp_2027</td>
+      <td>ECB SPF: HICP inflation, forecast for 2027</td>
+      <td>European Central Bank, Survey of Professional Forecasters</td>
+      <td>SPF/Q.U2.HICP.POINT.2027.Q.AVG</td>
+      <td>True</td>
+      <td>2026-10-01</td>
+      <td>12</td>
+      <td>2026-12-09T07:51</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>spf_hicp_2028</td>
+      <td>ECB SPF: HICP inflation, forecast for 2028</td>
+      <td>European Central Bank, Survey of Professional Forecasters</td>
+      <td>SPF/Q.U2.HICP.POINT.2028.Q.AVG</td>
+      <td>True</td>
+      <td>2026-10-01</td>
+      <td>8</td>
+      <td>2026-12-09T07:52</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>spf_hicp_lt</td>
+      <td>ECB SPF: HICP inflation, forecast for the longer term</td>
+      <td>European Central Bank, Survey of Professional Forecasters</td>
+      <td>SPF/Q.U2.HICP.POINT.LT.Q.AVG</td>
+      <td>True</td>
+      <td>2026-10-01</td>
+      <td>106</td>
+      <td>2026-12-09T07:52</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>spf_core_2026</td>
+      <td>ECB SPF: core inflation, forecast for 2026</td>
+      <td>European Central Bank, Survey of Professional Forecasters</td>
+      <td>SPF/Q.U2.CORE.POINT.2026.Q.AVG</td>
+      <td>True</td>
+      <td>2026-10-01</td>
+      <td>16</td>
+      <td>2026-12-09T07:52</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>spf_core_2027</td>
+      <td>ECB SPF: core inflation, forecast for 2027</td>
+      <td>European Central Bank, Survey of Professional Forecasters</td>
+      <td>SPF/Q.U2.CORE.POINT.2027.Q.AVG</td>
+      <td>True</td>
+      <td>2026-10-01</td>
+      <td>12</td>
+      <td>2026-12-09T07:52</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>spf_core_2028</td>
+      <td>ECB SPF: core inflation, forecast for 2028</td>
+      <td>European Central Bank, Survey of Professional Forecasters</td>
+      <td>SPF/Q.U2.CORE.POINT.2028.Q.AVG</td>
+      <td>True</td>
+      <td>2026-10-01</td>
+      <td>8</td>
+      <td>2026-12-09T07:52</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>spf_core_lt</td>
+      <td>ECB SPF: core inflation, forecast for the longer term</td>
+      <td>European Central Bank, Survey of Professional Forecasters</td>
+      <td>SPF/Q.U2.CORE.POINT.LT.Q.AVG</td>
+      <td>True</td>
+      <td>2026-10-01</td>
+      <td>41</td>
+      <td>2026-12-09T07:52</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>spf_rgdp_2026</td>
+      <td>ECB SPF: real GDP growth, forecast for 2026</td>
+      <td>European Central Bank, Survey of Professional Forecasters</td>
+      <td>SPF/Q.U2.RGDP.POINT.2026.Q.AVG</td>
+      <td>True</td>
+      <td>2026-10-01</td>
+      <td>16</td>
+      <td>2026-12-09T07:52</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>spf_rgdp_2027</td>
+      <td>ECB SPF: real GDP growth, forecast for 2027</td>
+      <td>European Central Bank, Survey of Professional Forecasters</td>
+      <td>SPF/Q.U2.RGDP.POINT.2027.Q.AVG</td>
+      <td>True</td>
+      <td>2026-10-01</td>
+      <td>12</td>
+      <td>2026-12-09T07:52</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>spf_rgdp_2028</td>
+      <td>ECB SPF: real GDP growth, forecast for 2028</td>
+      <td>European Central Bank, Survey of Professional Forecasters</td>
+      <td>SPF/Q.U2.RGDP.POINT.2028.Q.AVG</td>
+      <td>True</td>
+      <td>2026-10-01</td>
+      <td>8</td>
+      <td>2026-12-09T07:52</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>spf_rgdp_lt</td>
+      <td>ECB SPF: real GDP growth, forecast for the longer term</td>
+      <td>European Central Bank, Survey of Professional Forecasters</td>
+      <td>SPF/Q.U2.RGDP.POINT.LT.Q.AVG</td>
+      <td>True</td>
+      <td>2026-10-01</td>
+      <td>106</td>
+      <td>2026-12-09T07:53</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>spf_unem_2026</td>
+      <td>ECB SPF: unemployment rate, forecast for 2026</td>
+      <td>European Central Bank, Survey of Professional Forecasters</td>
+      <td>SPF/Q.U2.UNEM.POINT.2026.Q.AVG</td>
+      <td>True</td>
+      <td>2026-10-01</td>
+      <td>16</td>
+      <td>2026-12-09T07:53</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>spf_unem_2027</td>
+      <td>ECB SPF: unemployment rate, forecast for 2027</td>
+      <td>European Central Bank, Survey of Professional Forecasters</td>
+      <td>SPF/Q.U2.UNEM.POINT.2027.Q.AVG</td>
+      <td>True</td>
+      <td>2026-10-01</td>
+      <td>12</td>
+      <td>2026-12-09T07:53</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>spf_unem_2028</td>
+      <td>ECB SPF: unemployment rate, forecast for 2028</td>
+      <td>European Central Bank, Survey of Professional Forecasters</td>
+      <td>SPF/Q.U2.UNEM.POINT.2028.Q.AVG</td>
+      <td>True</td>
+      <td>2026-10-01</td>
+      <td>8</td>
+      <td>2026-12-09T07:53</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>spf_unem_lt</td>
+      <td>ECB SPF: unemployment rate, forecast for the longer term</td>
+      <td>European Central Bank, Survey of Professional Forecasters</td>
+      <td>SPF/Q.U2.UNEM.POINT.LT.Q.AVG</td>
+      <td>True</td>
+      <td>2026-10-01</td>
+      <td>106</td>
+      <td>2026-12-09T07:53</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>ea_insurers</td>
+      <td>Euro area insurance corporations: assets by instrument</td>
+      <td>European Central Bank, Insurance corporations statistics (ICB)</td>
+      <td>ICB/Q.U2.X.S128.A30+A40+A51+A52+A20+A00.T.1.W0.S1._T.EUR</td>
+      <td>True</td>
+      <td>2026-07-01</td>
+      <td>75</td>
+      <td>2026-12-09T07:53</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>ch_policy</td>
+      <td>SNB policy rate</td>
+      <td>Swiss National Bank, data portal</td>
+      <td>snbgwdzid</td>
+      <td>True</td>
+      <td>2026-12-04</td>
+      <td>1952</td>
+      <td>2026-12-09T07:53</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>ch_saron</td>
+      <td>SARON</td>
+      <td>Swiss National Bank, data portal</td>
+      <td>snbgwdzid</td>
+      <td>True</td>
+      <td>2026-12-04</td>
+      <td>4367</td>
+      <td>2026-12-09T07:53</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>ch_cpi</td>
+      <td>Swiss CPI, total</td>
+      <td>Federal Statistical Office via Swiss National Bank</td>
+      <td>plkopr</td>
+      <td>True</td>
+      <td>2026-10-01</td>
+      <td>1270</td>
+      <td>2026-12-09T07:53</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>ch_cpi_yoy</td>
+      <td>Swiss CPI inflation</td>
+      <td>Federal Statistical Office via Swiss National Bank</td>
+      <td>plkopr</td>
+      <td>True</td>
+      <td>2026-10-01</td>
+      <td>1258</td>
+      <td>2026-12-09T07:53</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>ch_curve</td>
+      <td>Swiss Confederation bond yields by maturity (1-30y)</td>
+      <td>Swiss National Bank, data portal</td>
+      <td>rendoblim</td>
+      <td>True</td>
+      <td>2025-07-01</td>
+      <td>451</td>
+      <td>2026-12-09T07:53</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>cb_rates</td>
+      <td>Central bank policy rates</td>
+      <td>Bank for International Settlements, central bank policy rates</td>
+      <td>WS_CBPOL/M.CH+US+XM+GB+JP</td>
+      <td>True</td>
+      <td>2026-11-01</td>
+      <td>971</td>
+      <td>2026-12-09T07:53</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>es_fiscal</td>
+      <td>Government debt, deficit and interest (EDP)</td>
+      <td>Eurostat</td>
+      <td>gov_10dd_edpt1</td>
+      <td>True</td>
+      <td>2025-01-01</td>
+      <td>31</td>
+      <td>2026-12-09T07:53</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>es_gdp_nom</td>
+      <td>Nominal GDP</td>
+      <td>Eurostat</td>
+      <td>nama_10_gdp</td>
+      <td>True</td>
+      <td>2025-01-01</td>
+      <td>51</td>
+      <td>2026-12-09T07:53</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>es_oldep</td>
+      <td>Old-age dependency ratio (65+ / 15-64)</td>
+      <td>Eurostat</td>
+      <td>demo_pjanind</td>
+      <td>True</td>
+      <td>2025-01-01</td>
+      <td>66</td>
+      <td>2026-12-09T07:53</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>es_medage</td>
+      <td>Median age of population</td>
+      <td>Eurostat</td>
+      <td>demo_pjanind</td>
+      <td>True</td>
+      <td>2025-01-01</td>
+      <td>66</td>
+      <td>2026-12-09T07:53</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>es_ai</td>
+      <td>Enterprises using at least one AI technology (10+ employees)</td>
+      <td>Eurostat</td>
+      <td>isoc_eb_ai</td>
+      <td>True</td>
+      <td>2025-01-01</td>
+      <td>4</td>
+      <td>2026-12-09T07:53</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>es_gerd</td>
+      <td>Gross domestic expenditure on R&amp;D</td>
+      <td>Eurostat</td>
+      <td>rd_e_gerdtot</td>
+      <td>True</td>
+      <td>2025-01-01</td>
+      <td>45</td>
+      <td>2026-12-09T07:53</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>es_climate_loss</td>
+      <td>Economic losses from weather- and climate-related extremes</td>
+      <td>Eurostat (based on EEA / CATDAT)</td>
+      <td>cli_iad_loss</td>
+      <td>True</td>
+      <td>2025-01-01</td>
+      <td>46</td>
+      <td>2026-12-09T07:53</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>es_pop_proj</td>
+      <td>Population projections EUROPOP2023 (baseline)</td>
+      <td>Eurostat</td>
+      <td>proj_23np</td>
+      <td>True</td>
+      <td>2100-01-01</td>
+      <td>79</td>
+      <td>2026-12-09T07:53</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>wb_pop65_proj</td>
+      <td>Population aged 65+ (estimates and projections)</td>
+      <td>World Bank, Population Estimates and Projections</td>
+      <td>SP.POP.65UP.TO.ZS</td>
+      <td>True</td>
+      <td>2050-01-01</td>
+      <td>91</td>
+      <td>2026-12-09T07:53</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>wb_oldep_proj</td>
+      <td>Old-age dependency ratio (estimates and projections)</td>
+      <td>World Bank, Population Estimates and Projections</td>
+      <td>SP.POP.DPND.OL</td>
+      <td>True</td>
+      <td>2050-01-01</td>
+      <td>91</td>
+      <td>2026-12-09T07:53</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>wb_pop_proj</td>
+      <td>Total population (estimates and projections)</td>
+      <td>World Bank, Population Estimates and Projections</td>
+      <td>SP.POP.TOTL</td>
+      <td>True</td>
+      <td>2050-01-01</td>
+      <td>91</td>
+      <td>2026-12-09T07:53</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>wb_life_exp</td>
+      <td>Life expectancy at birth</td>
+      <td>World Bank, World Development Indicators</td>
+      <td>SP.DYN.LE00.IN</td>
+      <td>True</td>
+      <td>2024-01-01</td>
+      <td>65</td>
+      <td>2026-12-09T07:53</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>wb_fertility</td>
+      <td>Fertility rate</td>
+      <td>World Bank, World Development Indicators</td>
+      <td>SP.DYN.TFRT.IN</td>
+      <td>True</td>
+      <td>2024-01-01</td>
+      <td>65</td>
+      <td>2026-12-09T07:53</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>wb_rd</td>
+      <td>R&amp;D expenditure</td>
+      <td>World Bank, World Development Indicators</td>
+      <td>GB.XPD.RSDV.GD.ZS</td>
+      <td>True</td>
+      <td>2023-01-01</td>
+      <td>28</td>
+      <td>2026-12-09T07:53</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>wb_internet</td>
+      <td>Individuals using the Internet</td>
+      <td>World Bank, World Development Indicators</td>
+      <td>IT.NET.USER.ZS</td>
+      <td>True</td>
+      <td>2025-01-01</td>
+      <td>36</td>
+      <td>2026-12-09T07:53</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>wb_urban</td>
+      <td>Urban population</td>
+      <td>World Bank, World Development Indicators</td>
+      <td>SP.URB.TOTL.IN.ZS</td>
+      <td>True</td>
+      <td>2025-01-01</td>
+      <td>66</td>
+      <td>2026-12-09T07:53</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>imf_gdp</td>
+      <td>Real GDP growth (WEO)</td>
+      <td>International Monetary Fund, World Economic Outlook (DataMapper)</td>
+      <td>NGDP_RPCH</td>
+      <td>True</td>
+      <td>2031-01-01</td>
+      <td>52</td>
+      <td>2026-12-09T07:53</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>imf_infl</td>
+      <td>Inflation, average consumer prices (WEO)</td>
+      <td>International Monetary Fund, World Economic Outlook (DataMapper)</td>
+      <td>PCPIPCH</td>
+      <td>True</td>
+      <td>2031-01-01</td>
+      <td>52</td>
+      <td>2026-12-09T07:53</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>imf_debt</td>
+      <td>General government gross debt (WEO)</td>
+      <td>International Monetary Fund, World Economic Outlook (DataMapper)</td>
+      <td>GGXWDG_NGDP</td>
+      <td>True</td>
+      <td>2031-01-01</td>
+      <td>52</td>
+      <td>2026-12-09T07:53</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>imf_balance</td>
+      <td>General government net lending/borrowing (WEO)</td>
+      <td>International Monetary Fund, World Economic Outlook (DataMapper)</td>
+      <td>GGXCNL_NGDP</td>
+      <td>True</td>
+      <td>2031-01-01</td>
+      <td>52</td>
+      <td>2026-12-09T07:53</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>imf_pb</td>
+      <td>General government primary balance (IMF Fiscal Monitor)</td>
+      <td>International Monetary Fund, Fiscal Monitor (DataMapper)</td>
+      <td>GGXONLB_G01_GDP_PT</td>
+      <td>True</td>
+      <td>2031-01-01</td>
+      <td>42</td>
+      <td>2026-12-09T07:55</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>imf_unemp</td>
+      <td>Unemployment rate (WEO)</td>
+      <td>International Monetary Fund, World Economic Outlook (DataMapper)</td>
+      <td>LUR</td>
+      <td>True</td>
+      <td>2031-01-01</td>
+      <td>52</td>
+      <td>2026-12-09T07:53</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>oecd_eo_gdp</td>
+      <td>Real GDP growth (OECD Economic Outlook)</td>
+      <td>OECD Economic Outlook</td>
+      <td>OECD.ECO.MAD,DSD_EO@DF_EO,1.3/CHE+EA17+USA+DEU+FRA+ITA+GBR+JPN.GDPV_ANNPCT.A</td>
+      <td>True</td>
+      <td>2026-01-01</td>
+      <td>9</td>
+      <td>2026-12-09T07:53</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>oecd_eo_cpi</td>
+      <td>Consumer price inflation (OECD Economic Outlook)</td>
+      <td>OECD Economic Outlook</td>
+      <td>OECD.ECO.MAD,DSD_EO@DF_EO,1.3/CHE+EA17+USA+DEU+FRA+ITA+GBR+JPN.CPI_YTYPCT.A</td>
+      <td>True</td>
+      <td>2026-01-01</td>
+      <td>9</td>
+      <td>2026-12-09T07:53</td>
+      <td></td>
+    </tr>
+  </tbody>
+</table></div></main></body></html>
