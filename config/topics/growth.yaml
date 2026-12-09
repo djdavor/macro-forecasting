@@ -1,0 +1,40 @@
+# Topic = one page of the app. Each variable gets a sub-tab per model.
+# Series spec keys: id (catalog id), column (for wide datasets), agg (mean|last|sum),
+#   transform (level|ann_growth|yoy|pct|diff|log100|hp_gap|hp_cycle), minus (spec), plus (list of specs), scale (number)
+title: Growth
+freq: Q
+horizon: 8
+covid_default: true
+intro: >
+  Real GDP growth. The target is quarter-on-quarter growth at an annual rate (SAAR),
+  the usual way to report quarterly GDP. Change the transform in the sidebar to y/y growth.
+variables:
+  - key: ea_gdp
+    label: Euro area real GDP growth
+    y: {id: ea_gdp, transform: ann_growth}
+    exog:
+      unemployment: {id: ea_unemp}
+      inflation: {id: ea_hicp_yoy}
+      short_rate: {id: ea_euribor3m}
+      fci: {id: ea_ciss}
+    models: [rw, mean, ar, arima, ets, var, bvar, gar, enet, rf, gbm, qrf]
+  - key: us_gdp
+    label: US real GDP growth
+    y: {id: us_gdp, transform: ann_growth}
+    exog:
+      unemployment: {id: us_unemp}
+      inflation: {id: us_core_pce, transform: yoy}
+      short_rate: {id: us_ffr}
+      term_spread: {id: us_y10, minus: {id: us_y0.25}}
+      fci: {id: us_nfci}
+    models: [rw, mean, ar, arima, ets, var, bvar, gar, enet, rf, gbm, qrf]
+  - key: ch_gdp
+    label: Switzerland real GDP growth
+    y: {id: ch_gdp, transform: ann_growth}
+    exog:
+      inflation: {id: ch_cpi_yoy}
+      short_rate: {id: ch_saron}
+      eurchf: {id: ea_eurchf, transform: yoy}
+      fci: {id: ea_ciss}
+    notes: ["Financial conditions for Switzerland use the euro-area CISS as a proxy."]
+    models: [rw, mean, ar, arima, ets, var, bvar, gar, enet, rf, gbm, qrf]

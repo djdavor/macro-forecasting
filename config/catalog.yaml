@@ -1,0 +1,933 @@
+# Series catalog. One entry per downloaded dataset.
+# id: unique name used in config/variables/*.yaml and in the app
+# source: connector name in mf/data/sources (fred, ecb, ecb_multi, eurostat, snb, bis, worldbank, imf, oecd)
+# key: series key at the provider; provider + url: used for the footnotes
+# optional: true = the app works without it
+- id: us_gdp
+  source: fred
+  key: GDPC1
+  label: US real GDP
+  unit: bn chained 2017 USD, SAAR
+  provider: U.S. Bureau of Economic Analysis via FRED
+  url: https://fred.stlouisfed.org/series/GDPC1
+- id: us_gdp_pot
+  source: fred
+  key: GDPPOT
+  label: US real potential GDP
+  unit: bn chained 2017 USD
+  provider: Congressional Budget Office via FRED
+  url: https://fred.stlouisfed.org/series/GDPPOT
+- id: us_cpi
+  source: fred
+  key: CPIAUCSL
+  label: US CPI, all items
+  unit: index 1982-84=100, SA
+  provider: U.S. Bureau of Labor Statistics via FRED
+  url: https://fred.stlouisfed.org/series/CPIAUCSL
+- id: us_core_pce
+  source: fred
+  key: PCEPILFE
+  label: US core PCE price index
+  unit: index 2017=100, SA
+  provider: U.S. Bureau of Economic Analysis via FRED
+  url: https://fred.stlouisfed.org/series/PCEPILFE
+- id: us_unemp
+  source: fred
+  key: UNRATE
+  label: US unemployment rate
+  unit: '%'
+  provider: U.S. Bureau of Labor Statistics via FRED
+  url: https://fred.stlouisfed.org/series/UNRATE
+- id: us_nrou
+  source: fred
+  key: NROU
+  label: US natural rate of unemployment (CBO)
+  unit: '%'
+  provider: Congressional Budget Office via FRED
+  url: https://fred.stlouisfed.org/series/NROU
+- id: us_ffr
+  source: fred
+  key: FEDFUNDS
+  label: Effective federal funds rate
+  unit: '%'
+  provider: Board of Governors of the Federal Reserve System via FRED
+  url: https://fred.stlouisfed.org/series/FEDFUNDS
+- id: us_ffr_upper
+  source: fred
+  key: DFEDTARU
+  label: Fed funds target range, upper limit
+  unit: '%'
+  provider: Board of Governors of the Federal Reserve System via FRED
+  url: https://fred.stlouisfed.org/series/DFEDTARU
+- id: us_be10
+  source: fred
+  key: T10YIE
+  label: US 10-year breakeven inflation
+  unit: '%'
+  provider: Federal Reserve Bank of St. Louis (FRED)
+  url: https://fred.stlouisfed.org/series/T10YIE
+- id: us_baa
+  source: fred
+  key: BAA10Y
+  label: Moody's Baa corporate yield minus 10y Treasury
+  unit: pp
+  provider: Moody's via FRED
+  url: https://fred.stlouisfed.org/series/BAA10Y
+- id: us_vix
+  source: fred
+  key: VIXCLS
+  label: CBOE VIX
+  unit: index
+  provider: Chicago Board Options Exchange via FRED
+  url: https://fred.stlouisfed.org/series/VIXCLS
+- id: us_nfci
+  source: fred
+  key: NFCI
+  label: Chicago Fed National Financial Conditions Index
+  unit: index (0 = average)
+  provider: Federal Reserve Bank of Chicago via FRED
+  url: https://fred.stlouisfed.org/series/NFCI
+- id: us_eurusd
+  source: fred
+  key: DEXUSEU
+  label: USD per EUR
+  unit: USD
+  provider: Board of Governors of the Federal Reserve System via FRED
+  url: https://fred.stlouisfed.org/series/DEXUSEU
+- id: us_debt
+  source: fred
+  key: GFDEGDQ188S
+  label: US federal debt
+  unit: '% of GDP'
+  provider: U.S. Office of Management and Budget / FRB St. Louis via FRED
+  url: https://fred.stlouisfed.org/series/GFDEGDQ188S
+- id: us_sp500
+  source: fred
+  key: SP500
+  label: S&P 500 index
+  unit: index
+  provider: S&P Dow Jones Indices via FRED
+  url: https://fred.stlouisfed.org/series/SP500
+- id: us_mich
+  source: fred
+  key: MICH
+  label: U. Michigan 1-year inflation expectations
+  unit: '%'
+  provider: University of Michigan via FRED
+  url: https://fred.stlouisfed.org/series/MICH
+- id: us_tp10
+  source: fred
+  key: THREEFYTP10
+  label: 10-year term premium (Kim-Wright)
+  unit: pp
+  provider: Board of Governors of the Federal Reserve System via FRED
+  url: https://fred.stlouisfed.org/series/THREEFYTP10
+- id: ch_gdp
+  source: fred
+  key: CLVMNACSCAB1GQCH
+  label: Switzerland real GDP
+  unit: mn chained 2010 CHF, SA
+  provider: Eurostat via FRED
+  url: https://fred.stlouisfed.org/series/CLVMNACSCAB1GQCH
+- id: us_y0.25
+  source: fred
+  key: DGS3MO
+  label: US Treasury yield 0.25y (constant maturity)
+  unit: '%'
+  provider: Board of Governors of the Federal Reserve System (H.15) via FRED
+  url: https://fred.stlouisfed.org/series/DGS3MO
+  group: us_curve
+  maturity: 0.25
+- id: us_y0.5
+  source: fred
+  key: DGS6MO
+  label: US Treasury yield 0.5y (constant maturity)
+  unit: '%'
+  provider: Board of Governors of the Federal Reserve System (H.15) via FRED
+  url: https://fred.stlouisfed.org/series/DGS6MO
+  group: us_curve
+  maturity: 0.5
+- id: us_y1
+  source: fred
+  key: DGS1
+  label: US Treasury yield 1y (constant maturity)
+  unit: '%'
+  provider: Board of Governors of the Federal Reserve System (H.15) via FRED
+  url: https://fred.stlouisfed.org/series/DGS1
+  group: us_curve
+  maturity: 1.0
+- id: us_y2
+  source: fred
+  key: DGS2
+  label: US Treasury yield 2y (constant maturity)
+  unit: '%'
+  provider: Board of Governors of the Federal Reserve System (H.15) via FRED
+  url: https://fred.stlouisfed.org/series/DGS2
+  group: us_curve
+  maturity: 2.0
+- id: us_y3
+  source: fred
+  key: DGS3
+  label: US Treasury yield 3y (constant maturity)
+  unit: '%'
+  provider: Board of Governors of the Federal Reserve System (H.15) via FRED
+  url: https://fred.stlouisfed.org/series/DGS3
+  group: us_curve
+  maturity: 3.0
+- id: us_y5
+  source: fred
+  key: DGS5
+  label: US Treasury yield 5y (constant maturity)
+  unit: '%'
+  provider: Board of Governors of the Federal Reserve System (H.15) via FRED
+  url: https://fred.stlouisfed.org/series/DGS5
+  group: us_curve
+  maturity: 5.0
+- id: us_y7
+  source: fred
+  key: DGS7
+  label: US Treasury yield 7y (constant maturity)
+  unit: '%'
+  provider: Board of Governors of the Federal Reserve System (H.15) via FRED
+  url: https://fred.stlouisfed.org/series/DGS7
+  group: us_curve
+  maturity: 7.0
+- id: us_y10
+  source: fred
+  key: DGS10
+  label: US Treasury yield 10y (constant maturity)
+  unit: '%'
+  provider: Board of Governors of the Federal Reserve System (H.15) via FRED
+  url: https://fred.stlouisfed.org/series/DGS10
+  group: us_curve
+  maturity: 10.0
+- id: us_y20
+  source: fred
+  key: DGS20
+  label: US Treasury yield 20y (constant maturity)
+  unit: '%'
+  provider: Board of Governors of the Federal Reserve System (H.15) via FRED
+  url: https://fred.stlouisfed.org/series/DGS20
+  group: us_curve
+  maturity: 20.0
+- id: us_y30
+  source: fred
+  key: DGS30
+  label: US Treasury yield 30y (constant maturity)
+  unit: '%'
+  provider: Board of Governors of the Federal Reserve System (H.15) via FRED
+  url: https://fred.stlouisfed.org/series/DGS30
+  group: us_curve
+  maturity: 30.0
+- id: ea_gdp
+  source: eurostat
+  key: namq_10_gdp
+  label: Euro area 20 real GDP
+  unit: EUR mn, chain-linked volumes (2020), SCA
+  provider: Eurostat, quarterly national accounts
+  url: https://ec.europa.eu/eurostat/databrowser/view/namq_10_gdp/default/table
+  filters:
+    geo: EA20
+    unit: CLV20_MEUR
+    s_adj: SCA
+    na_item: B1GQ
+- id: ea_hicp
+  source: ecb
+  key: HICP/M.U2.N.000000.4D0.INX
+  label: Euro area HICP, overall index
+  unit: index 2025=100, NSA (only the new HICP dataset; older data use another base)
+  provider: European Central Bank, ECB Data Portal
+  url: https://data.ecb.europa.eu/data/datasets/HICP/HICP.M.U2.N.000000.4D0.INX
+  splice: []
+- id: ea_hicp_yoy
+  source: ecb
+  key: HICP/M.U2.N.000000.4D0.ANR
+  label: Euro area HICP inflation
+  unit: '% y/y'
+  provider: European Central Bank, ECB Data Portal
+  url: https://data.ecb.europa.eu/data/datasets/HICP/HICP.M.U2.N.000000.4D0.ANR
+  splice:
+  - ICP/M.U2.N.000000.4.ANR
+- id: ea_core_yoy
+  source: ecb
+  key: HICP/M.U2.N.XEF000.4D0.ANR
+  label: Euro area HICP excl. energy and food
+  unit: '% y/y'
+  provider: European Central Bank, ECB Data Portal
+  url: https://data.ecb.europa.eu/data/datasets/HICP/HICP.M.U2.N.XEF000.4D0.ANR
+  splice:
+  - ICP/M.U2.N.XEF000.4.ANR
+- id: ea_unemp
+  source: ecb
+  key: LFSI/M.I9.S.UNEHRT.TOTAL0.15_74.T
+  label: Euro area unemployment rate
+  unit: '%'
+  provider: European Central Bank, ECB Data Portal
+  url: https://data.ecb.europa.eu/data/datasets/LFSI/LFSI.M.I9.S.UNEHRT.TOTAL0.15_74.T
+- id: ea_dfr
+  source: ecb
+  key: FM/D.U2.EUR.4F.KR.DFR.LEV
+  label: ECB deposit facility rate
+  unit: '%'
+  provider: European Central Bank, ECB Data Portal
+  url: https://data.ecb.europa.eu/data/datasets/FM/FM.D.U2.EUR.4F.KR.DFR.LEV
+- id: ea_mro
+  source: ecb
+  key: FM/D.U2.EUR.4F.KR.MRR_FR.LEV
+  label: ECB main refinancing rate
+  unit: '%'
+  provider: European Central Bank, ECB Data Portal
+  url: https://data.ecb.europa.eu/data/datasets/FM/FM.D.U2.EUR.4F.KR.MRR_FR.LEV
+- id: ea_euribor3m
+  source: ecb
+  key: FM/M.U2.EUR.RT.MM.EURIBOR3MD_.HSTA
+  label: 3-month Euribor
+  unit: '%'
+  provider: European Central Bank, ECB Data Portal
+  url: https://data.ecb.europa.eu/data/datasets/FM/FM.M.U2.EUR.RT.MM.EURIBOR3MD_.HSTA
+- id: ea_ciss
+  source: ecb
+  key: CISS/D.U2.Z0Z.4F.EC.SS_CIN.IDX
+  label: Euro area CISS (systemic stress)
+  unit: index 0-1
+  provider: European Central Bank, ECB Data Portal
+  url: https://data.ecb.europa.eu/data/datasets/CISS/CISS.D.U2.Z0Z.4F.EC.SS_CIN.IDX
+- id: ea_eurchf
+  source: ecb
+  key: EXR/M.CHF.EUR.SP00.A
+  label: CHF per EUR
+  unit: CHF
+  provider: European Central Bank, ECB Data Portal
+  url: https://data.ecb.europa.eu/data/datasets/EXR/EXR.M.CHF.EUR.SP00.A
+- id: ea_debt_q
+  source: ecb
+  key: GFS/Q.N.I9.W0.S13.S1.C.L.LE.GD.T._Z.XDC_R_B1GQ_CY._T.F.V.N._T
+  label: Euro area government debt (Maastricht)
+  unit: '% of GDP'
+  provider: European Central Bank, ECB Data Portal
+  url: https://data.ecb.europa.eu/data/datasets/GFS/GFS.Q.N.I9.W0.S13.S1.C.L.LE.GD.T._Z.XDC_R_B1GQ_CY._T.F.V.N._T
+- id: ea_y0.25
+  source: ecb
+  key: YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_3M
+  label: Euro area AAA government spot rate 3M
+  unit: '%'
+  provider: European Central Bank, ECB Data Portal (euro area yield curves)
+  url: https://data.ecb.europa.eu/data/datasets/YC/YC.B.U2.EUR.4F.G_N_A.SV_C_YM.SR_3M
+  group: ea_curve
+  maturity: 0.25
+- id: ea_y0.5
+  source: ecb
+  key: YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_6M
+  label: Euro area AAA government spot rate 6M
+  unit: '%'
+  provider: European Central Bank, ECB Data Portal (euro area yield curves)
+  url: https://data.ecb.europa.eu/data/datasets/YC/YC.B.U2.EUR.4F.G_N_A.SV_C_YM.SR_6M
+  group: ea_curve
+  maturity: 0.5
+- id: ea_y1
+  source: ecb
+  key: YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_1Y
+  label: Euro area AAA government spot rate 1Y
+  unit: '%'
+  provider: European Central Bank, ECB Data Portal (euro area yield curves)
+  url: https://data.ecb.europa.eu/data/datasets/YC/YC.B.U2.EUR.4F.G_N_A.SV_C_YM.SR_1Y
+  group: ea_curve
+  maturity: 1.0
+- id: ea_y2
+  source: ecb
+  key: YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_2Y
+  label: Euro area AAA government spot rate 2Y
+  unit: '%'
+  provider: European Central Bank, ECB Data Portal (euro area yield curves)
+  url: https://data.ecb.europa.eu/data/datasets/YC/YC.B.U2.EUR.4F.G_N_A.SV_C_YM.SR_2Y
+  group: ea_curve
+  maturity: 2.0
+- id: ea_y3
+  source: ecb
+  key: YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_3Y
+  label: Euro area AAA government spot rate 3Y
+  unit: '%'
+  provider: European Central Bank, ECB Data Portal (euro area yield curves)
+  url: https://data.ecb.europa.eu/data/datasets/YC/YC.B.U2.EUR.4F.G_N_A.SV_C_YM.SR_3Y
+  group: ea_curve
+  maturity: 3.0
+- id: ea_y5
+  source: ecb
+  key: YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_5Y
+  label: Euro area AAA government spot rate 5Y
+  unit: '%'
+  provider: European Central Bank, ECB Data Portal (euro area yield curves)
+  url: https://data.ecb.europa.eu/data/datasets/YC/YC.B.U2.EUR.4F.G_N_A.SV_C_YM.SR_5Y
+  group: ea_curve
+  maturity: 5.0
+- id: ea_y7
+  source: ecb
+  key: YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_7Y
+  label: Euro area AAA government spot rate 7Y
+  unit: '%'
+  provider: European Central Bank, ECB Data Portal (euro area yield curves)
+  url: https://data.ecb.europa.eu/data/datasets/YC/YC.B.U2.EUR.4F.G_N_A.SV_C_YM.SR_7Y
+  group: ea_curve
+  maturity: 7.0
+- id: ea_y10
+  source: ecb
+  key: YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_10Y
+  label: Euro area AAA government spot rate 10Y
+  unit: '%'
+  provider: European Central Bank, ECB Data Portal (euro area yield curves)
+  url: https://data.ecb.europa.eu/data/datasets/YC/YC.B.U2.EUR.4F.G_N_A.SV_C_YM.SR_10Y
+  group: ea_curve
+  maturity: 10.0
+- id: ea_y15
+  source: ecb
+  key: YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_15Y
+  label: Euro area AAA government spot rate 15Y
+  unit: '%'
+  provider: European Central Bank, ECB Data Portal (euro area yield curves)
+  url: https://data.ecb.europa.eu/data/datasets/YC/YC.B.U2.EUR.4F.G_N_A.SV_C_YM.SR_15Y
+  group: ea_curve
+  maturity: 15.0
+- id: ea_y20
+  source: ecb
+  key: YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_20Y
+  label: Euro area AAA government spot rate 20Y
+  unit: '%'
+  provider: European Central Bank, ECB Data Portal (euro area yield curves)
+  url: https://data.ecb.europa.eu/data/datasets/YC/YC.B.U2.EUR.4F.G_N_A.SV_C_YM.SR_20Y
+  group: ea_curve
+  maturity: 20.0
+- id: ea_y30
+  source: ecb
+  key: YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_30Y
+  label: Euro area AAA government spot rate 30Y
+  unit: '%'
+  provider: European Central Bank, ECB Data Portal (euro area yield curves)
+  url: https://data.ecb.europa.eu/data/datasets/YC/YC.B.U2.EUR.4F.G_N_A.SV_C_YM.SR_30Y
+  group: ea_curve
+  maturity: 30.0
+- id: de_y10
+  source: ecb
+  key: IRS/M.DE.L.L40.CI.0000.EUR.N.Z
+  label: DE 10-year government bond yield (convergence criterion)
+  unit: '%'
+  provider: European Central Bank, ECB Data Portal
+  url: https://data.ecb.europa.eu/data/datasets/IRS/IRS.M.DE.L.L40.CI.0000.EUR.N.Z
+  optional: true
+- id: fr_y10
+  source: ecb
+  key: IRS/M.FR.L.L40.CI.0000.EUR.N.Z
+  label: FR 10-year government bond yield (convergence criterion)
+  unit: '%'
+  provider: European Central Bank, ECB Data Portal
+  url: https://data.ecb.europa.eu/data/datasets/IRS/IRS.M.FR.L.L40.CI.0000.EUR.N.Z
+  optional: true
+- id: it_y10
+  source: ecb
+  key: IRS/M.IT.L.L40.CI.0000.EUR.N.Z
+  label: IT 10-year government bond yield (convergence criterion)
+  unit: '%'
+  provider: European Central Bank, ECB Data Portal
+  url: https://data.ecb.europa.eu/data/datasets/IRS/IRS.M.IT.L.L40.CI.0000.EUR.N.Z
+  optional: true
+- id: es_y10
+  source: ecb
+  key: IRS/M.ES.L.L40.CI.0000.EUR.N.Z
+  label: ES 10-year government bond yield (convergence criterion)
+  unit: '%'
+  provider: European Central Bank, ECB Data Portal
+  url: https://data.ecb.europa.eu/data/datasets/IRS/IRS.M.ES.L.L40.CI.0000.EUR.N.Z
+  optional: true
+- id: spf_hicp_2026
+  source: ecb
+  key: SPF/Q.U2.HICP.POINT.2026.Q.AVG
+  label: 'ECB SPF: HICP inflation, forecast for 2026'
+  unit: '% (mean of point forecasts)'
+  provider: European Central Bank, Survey of Professional Forecasters
+  url: https://data.ecb.europa.eu/data/datasets/SPF/SPF.Q.U2.HICP.POINT.2026.Q.AVG
+  group: spf
+  optional: true
+- id: spf_hicp_2027
+  source: ecb
+  key: SPF/Q.U2.HICP.POINT.2027.Q.AVG
+  label: 'ECB SPF: HICP inflation, forecast for 2027'
+  unit: '% (mean of point forecasts)'
+  provider: European Central Bank, Survey of Professional Forecasters
+  url: https://data.ecb.europa.eu/data/datasets/SPF/SPF.Q.U2.HICP.POINT.2027.Q.AVG
+  group: spf
+  optional: true
+- id: spf_hicp_2028
+  source: ecb
+  key: SPF/Q.U2.HICP.POINT.2028.Q.AVG
+  label: 'ECB SPF: HICP inflation, forecast for 2028'
+  unit: '% (mean of point forecasts)'
+  provider: European Central Bank, Survey of Professional Forecasters
+  url: https://data.ecb.europa.eu/data/datasets/SPF/SPF.Q.U2.HICP.POINT.2028.Q.AVG
+  group: spf
+  optional: true
+- id: spf_hicp_lt
+  source: ecb
+  key: SPF/Q.U2.HICP.POINT.LT.Q.AVG
+  label: 'ECB SPF: HICP inflation, forecast for the longer term'
+  unit: '% (mean of point forecasts)'
+  provider: European Central Bank, Survey of Professional Forecasters
+  url: https://data.ecb.europa.eu/data/datasets/SPF/SPF.Q.U2.HICP.POINT.LT.Q.AVG
+  group: spf
+  optional: true
+- id: spf_core_2026
+  source: ecb
+  key: SPF/Q.U2.CORE.POINT.2026.Q.AVG
+  label: 'ECB SPF: core inflation, forecast for 2026'
+  unit: '% (mean of point forecasts)'
+  provider: European Central Bank, Survey of Professional Forecasters
+  url: https://data.ecb.europa.eu/data/datasets/SPF/SPF.Q.U2.CORE.POINT.2026.Q.AVG
+  group: spf
+  optional: true
+- id: spf_core_2027
+  source: ecb
+  key: SPF/Q.U2.CORE.POINT.2027.Q.AVG
+  label: 'ECB SPF: core inflation, forecast for 2027'
+  unit: '% (mean of point forecasts)'
+  provider: European Central Bank, Survey of Professional Forecasters
+  url: https://data.ecb.europa.eu/data/datasets/SPF/SPF.Q.U2.CORE.POINT.2027.Q.AVG
+  group: spf
+  optional: true
+- id: spf_core_2028
+  source: ecb
+  key: SPF/Q.U2.CORE.POINT.2028.Q.AVG
+  label: 'ECB SPF: core inflation, forecast for 2028'
+  unit: '% (mean of point forecasts)'
+  provider: European Central Bank, Survey of Professional Forecasters
+  url: https://data.ecb.europa.eu/data/datasets/SPF/SPF.Q.U2.CORE.POINT.2028.Q.AVG
+  group: spf
+  optional: true
+- id: spf_core_lt
+  source: ecb
+  key: SPF/Q.U2.CORE.POINT.LT.Q.AVG
+  label: 'ECB SPF: core inflation, forecast for the longer term'
+  unit: '% (mean of point forecasts)'
+  provider: European Central Bank, Survey of Professional Forecasters
+  url: https://data.ecb.europa.eu/data/datasets/SPF/SPF.Q.U2.CORE.POINT.LT.Q.AVG
+  group: spf
+  optional: true
+- id: spf_rgdp_2026
+  source: ecb
+  key: SPF/Q.U2.RGDP.POINT.2026.Q.AVG
+  label: 'ECB SPF: real GDP growth, forecast for 2026'
+  unit: '% (mean of point forecasts)'
+  provider: European Central Bank, Survey of Professional Forecasters
+  url: https://data.ecb.europa.eu/data/datasets/SPF/SPF.Q.U2.RGDP.POINT.2026.Q.AVG
+  group: spf
+  optional: true
+- id: spf_rgdp_2027
+  source: ecb
+  key: SPF/Q.U2.RGDP.POINT.2027.Q.AVG
+  label: 'ECB SPF: real GDP growth, forecast for 2027'
+  unit: '% (mean of point forecasts)'
+  provider: European Central Bank, Survey of Professional Forecasters
+  url: https://data.ecb.europa.eu/data/datasets/SPF/SPF.Q.U2.RGDP.POINT.2027.Q.AVG
+  group: spf
+  optional: true
+- id: spf_rgdp_2028
+  source: ecb
+  key: SPF/Q.U2.RGDP.POINT.2028.Q.AVG
+  label: 'ECB SPF: real GDP growth, forecast for 2028'
+  unit: '% (mean of point forecasts)'
+  provider: European Central Bank, Survey of Professional Forecasters
+  url: https://data.ecb.europa.eu/data/datasets/SPF/SPF.Q.U2.RGDP.POINT.2028.Q.AVG
+  group: spf
+  optional: true
+- id: spf_rgdp_lt
+  source: ecb
+  key: SPF/Q.U2.RGDP.POINT.LT.Q.AVG
+  label: 'ECB SPF: real GDP growth, forecast for the longer term'
+  unit: '% (mean of point forecasts)'
+  provider: European Central Bank, Survey of Professional Forecasters
+  url: https://data.ecb.europa.eu/data/datasets/SPF/SPF.Q.U2.RGDP.POINT.LT.Q.AVG
+  group: spf
+  optional: true
+- id: spf_unem_2026
+  source: ecb
+  key: SPF/Q.U2.UNEM.POINT.2026.Q.AVG
+  label: 'ECB SPF: unemployment rate, forecast for 2026'
+  unit: '% (mean of point forecasts)'
+  provider: European Central Bank, Survey of Professional Forecasters
+  url: https://data.ecb.europa.eu/data/datasets/SPF/SPF.Q.U2.UNEM.POINT.2026.Q.AVG
+  group: spf
+  optional: true
+- id: spf_unem_2027
+  source: ecb
+  key: SPF/Q.U2.UNEM.POINT.2027.Q.AVG
+  label: 'ECB SPF: unemployment rate, forecast for 2027'
+  unit: '% (mean of point forecasts)'
+  provider: European Central Bank, Survey of Professional Forecasters
+  url: https://data.ecb.europa.eu/data/datasets/SPF/SPF.Q.U2.UNEM.POINT.2027.Q.AVG
+  group: spf
+  optional: true
+- id: spf_unem_2028
+  source: ecb
+  key: SPF/Q.U2.UNEM.POINT.2028.Q.AVG
+  label: 'ECB SPF: unemployment rate, forecast for 2028'
+  unit: '% (mean of point forecasts)'
+  provider: European Central Bank, Survey of Professional Forecasters
+  url: https://data.ecb.europa.eu/data/datasets/SPF/SPF.Q.U2.UNEM.POINT.2028.Q.AVG
+  group: spf
+  optional: true
+- id: spf_unem_lt
+  source: ecb
+  key: SPF/Q.U2.UNEM.POINT.LT.Q.AVG
+  label: 'ECB SPF: unemployment rate, forecast for the longer term'
+  unit: '% (mean of point forecasts)'
+  provider: European Central Bank, Survey of Professional Forecasters
+  url: https://data.ecb.europa.eu/data/datasets/SPF/SPF.Q.U2.UNEM.POINT.LT.Q.AVG
+  group: spf
+  optional: true
+- id: ea_insurers
+  source: ecb_multi
+  key: ICB/Q.U2.X.S128.A30+A40+A51+A52+A20+A00.T.1.W0.S1._T.EUR
+  label: 'Euro area insurance corporations: assets by instrument'
+  unit: EUR mn
+  provider: European Central Bank, Insurance corporations statistics (ICB)
+  url: https://data.ecb.europa.eu/data/datasets/ICB
+  optional: true
+- id: ch_policy
+  source: snb
+  key: snbgwdzid
+  label: SNB policy rate
+  unit: '%'
+  provider: Swiss National Bank, data portal
+  url: https://data.snb.ch/en/topics/ziredev/cube/snbgwdzid
+  select:
+    D0: LZ
+- id: ch_saron
+  source: snb
+  key: snbgwdzid
+  label: SARON
+  unit: '%'
+  provider: Swiss National Bank, data portal
+  url: https://data.snb.ch/en/topics/ziredev/cube/snbgwdzid
+  select:
+    D0: SARON
+- id: ch_cpi
+  source: snb
+  key: plkopr
+  label: Swiss CPI, total
+  unit: index Dec 2010=100 (rebased by SNB)
+  provider: Federal Statistical Office via Swiss National Bank
+  url: https://data.snb.ch/en/topics/uvo/cube/plkopr
+  select:
+    D0: LD2010100
+- id: ch_cpi_yoy
+  source: snb
+  key: plkopr
+  label: Swiss CPI inflation
+  unit: '% y/y'
+  provider: Federal Statistical Office via Swiss National Bank
+  url: https://data.snb.ch/en/topics/uvo/cube/plkopr
+  select:
+    D0: VVP
+- id: ch_curve
+  source: snb
+  key: rendoblim
+  label: Swiss Confederation bond yields by maturity (1-30y)
+  unit: '%'
+  provider: Swiss National Bank, data portal
+  url: https://data.snb.ch/en/topics/ziredev/cube/rendoblim
+- id: cb_rates
+  source: bis
+  key: WS_CBPOL/M.CH+US+XM+GB+JP
+  label: Central bank policy rates
+  unit: '%'
+  provider: Bank for International Settlements, central bank policy rates
+  url: https://data.bis.org/topics/CBPOL
+- id: es_fiscal
+  source: eurostat
+  key: gov_10dd_edpt1
+  label: Government debt, deficit and interest (EDP)
+  unit: '% of GDP'
+  provider: Eurostat
+  url: https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table
+  filters:
+    unit: PC_GDP
+    sector: S13
+    na_item:
+    - GD
+    - B9
+    - D41PAY
+    geo: &id001
+    - EA20
+    - DE
+    - FR
+    - IT
+    - ES
+    - NL
+- id: es_gdp_nom
+  source: eurostat
+  key: nama_10_gdp
+  label: Nominal GDP
+  unit: EUR mn
+  provider: Eurostat
+  url: https://ec.europa.eu/eurostat/databrowser/view/nama_10_gdp/default/table
+  filters:
+    unit: CP_MEUR
+    na_item: B1GQ
+    geo: *id001
+- id: es_oldep
+  source: eurostat
+  key: demo_pjanind
+  label: Old-age dependency ratio (65+ / 15-64)
+  unit: '%'
+  provider: Eurostat
+  url: https://ec.europa.eu/eurostat/databrowser/view/demo_pjanind/default/table
+  filters:
+    indic_de: OLDDEP1
+    geo:
+    - EU27_2020
+    - DE
+    - FR
+    - IT
+    - ES
+    - CH
+- id: es_medage
+  source: eurostat
+  key: demo_pjanind
+  label: Median age of population
+  unit: years
+  provider: Eurostat
+  url: https://ec.europa.eu/eurostat/databrowser/view/demo_pjanind/default/table
+  filters:
+    indic_de: MEDAGEPOP
+    geo:
+    - EU27_2020
+    - DE
+    - FR
+    - IT
+    - ES
+    - CH
+- id: es_ai
+  source: eurostat
+  key: isoc_eb_ai
+  label: Enterprises using at least one AI technology (10+ employees)
+  unit: '% of enterprises'
+  provider: Eurostat
+  url: https://ec.europa.eu/eurostat/databrowser/view/isoc_eb_ai/default/table
+  filters:
+    indic_is: E_AI_TANY
+    unit: PC_ENT
+    size_emp: GE10
+    geo:
+    - EU27_2020
+    - DE
+    - FR
+    - IT
+    - ES
+    - NL
+    - DK
+    - SE
+- id: es_gerd
+  source: eurostat
+  key: rd_e_gerdtot
+  label: Gross domestic expenditure on R&D
+  unit: '% of GDP'
+  provider: Eurostat
+  url: https://ec.europa.eu/eurostat/databrowser/view/rd_e_gerdtot/default/table
+  filters:
+    sectperf: TOTAL
+    unit: PC_GDP
+    geo:
+    - EU27_2020
+    - DE
+    - FR
+    - IT
+    - CH
+- id: es_climate_loss
+  source: eurostat
+  key: cli_iad_loss
+  label: Economic losses from weather- and climate-related extremes
+  unit: see unit column
+  provider: Eurostat (based on EEA / CATDAT)
+  url: https://ec.europa.eu/eurostat/databrowser/view/cli_iad_loss/default/table
+  filters:
+    geo: EU27_2020
+  optional: true
+- id: es_pop_proj
+  source: eurostat
+  key: proj_23np
+  label: Population projections EUROPOP2023 (baseline)
+  unit: persons
+  provider: Eurostat
+  url: https://ec.europa.eu/eurostat/databrowser/view/proj_23np/default/table
+  filters:
+    geo:
+    - EU27_2020
+    - DE
+    - FR
+    - IT
+    - ES
+    sex: T
+    age: TOTAL
+    projection: BSL
+  optional: true
+- id: wb_pop65_proj
+  source: worldbank
+  key: SP.POP.65UP.TO.ZS
+  label: Population aged 65+ (estimates and projections)
+  unit: '% of population'
+  provider: World Bank, Population Estimates and Projections
+  url: https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS
+  countries: &id002
+  - EUU
+  - USA
+  - CHE
+  - DEU
+  - ITA
+  - JPN
+  - CHN
+  - IND
+  - WLD
+  source_id: 40
+  date: 1960:2060
+- id: wb_oldep_proj
+  source: worldbank
+  key: SP.POP.DPND.OL
+  label: Old-age dependency ratio (estimates and projections)
+  unit: '% of working-age population'
+  provider: World Bank, Population Estimates and Projections
+  url: https://data.worldbank.org/indicator/SP.POP.DPND.OL
+  countries: *id002
+  source_id: 40
+  date: 1960:2060
+- id: wb_pop_proj
+  source: worldbank
+  key: SP.POP.TOTL
+  label: Total population (estimates and projections)
+  unit: persons
+  provider: World Bank, Population Estimates and Projections
+  url: https://data.worldbank.org/indicator/SP.POP.TOTL
+  countries: *id002
+  source_id: 40
+  date: 1960:2060
+- id: wb_life_exp
+  source: worldbank
+  key: SP.DYN.LE00.IN
+  label: Life expectancy at birth
+  unit: years
+  provider: World Bank, World Development Indicators
+  url: https://data.worldbank.org/indicator/SP.DYN.LE00.IN
+  countries: *id002
+- id: wb_fertility
+  source: worldbank
+  key: SP.DYN.TFRT.IN
+  label: Fertility rate
+  unit: births per woman
+  provider: World Bank, World Development Indicators
+  url: https://data.worldbank.org/indicator/SP.DYN.TFRT.IN
+  countries: *id002
+- id: wb_rd
+  source: worldbank
+  key: GB.XPD.RSDV.GD.ZS
+  label: R&D expenditure
+  unit: '% of GDP'
+  provider: World Bank, World Development Indicators
+  url: https://data.worldbank.org/indicator/GB.XPD.RSDV.GD.ZS
+  countries: *id002
+- id: wb_internet
+  source: worldbank
+  key: IT.NET.USER.ZS
+  label: Individuals using the Internet
+  unit: '% of population'
+  provider: World Bank, World Development Indicators
+  url: https://data.worldbank.org/indicator/IT.NET.USER.ZS
+  countries: *id002
+- id: wb_urban
+  source: worldbank
+  key: SP.URB.TOTL.IN.ZS
+  label: Urban population
+  unit: '% of total'
+  provider: World Bank, World Development Indicators
+  url: https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS
+  countries: *id002
+- id: imf_gdp
+  source: imf
+  key: NGDP_RPCH
+  label: Real GDP growth (WEO)
+  unit: '%'
+  provider: International Monetary Fund, World Economic Outlook (DataMapper)
+  url: https://www.imf.org/external/datamapper/NGDP_RPCH
+  countries: &id003
+  - DEU
+  - FRA
+  - ITA
+  - ESP
+  - NLD
+  - CHE
+  - USA
+  - GBR
+  - JPN
+  - CHN
+  - IND
+  optional: false
+- id: imf_infl
+  source: imf
+  key: PCPIPCH
+  label: Inflation, average consumer prices (WEO)
+  unit: '%'
+  provider: International Monetary Fund, World Economic Outlook (DataMapper)
+  url: https://www.imf.org/external/datamapper/PCPIPCH
+  countries: *id003
+  optional: false
+- id: imf_debt
+  source: imf
+  key: GGXWDG_NGDP
+  label: General government gross debt (WEO)
+  unit: '% of GDP'
+  provider: International Monetary Fund, World Economic Outlook (DataMapper)
+  url: https://www.imf.org/external/datamapper/GGXWDG_NGDP
+  countries: *id003
+  optional: false
+- id: imf_balance
+  source: imf
+  key: GGXCNL_NGDP
+  label: General government net lending/borrowing (WEO)
+  unit: '% of GDP'
+  provider: International Monetary Fund, World Economic Outlook (DataMapper)
+  url: https://www.imf.org/external/datamapper/GGXCNL_NGDP
+  countries: *id003
+  optional: false
+- id: imf_pb
+  source: imf
+  key: GGXONLB_G01_GDP_PT
+  label: General government primary balance (IMF Fiscal Monitor)
+  unit: '% of GDP'
+  provider: International Monetary Fund, Fiscal Monitor (DataMapper)
+  url: https://www.imf.org/external/datamapper/GGXONLB_G01_GDP_PT
+  countries: *id003
+  optional: false
+- id: imf_unemp
+  source: imf
+  key: LUR
+  label: Unemployment rate (WEO)
+  unit: '%'
+  provider: International Monetary Fund, World Economic Outlook (DataMapper)
+  url: https://www.imf.org/external/datamapper/LUR
+  countries: *id003
+  optional: false
+- id: oecd_eo_gdp
+  source: oecd
+  key: OECD.ECO.MAD,DSD_EO@DF_EO,1.3/CHE+EA17+USA+DEU+FRA+ITA+GBR+JPN.GDPV_ANNPCT.A
+  label: Real GDP growth (OECD Economic Outlook)
+  unit: '%'
+  provider: OECD Economic Outlook
+  url: https://www.oecd.org/en/topics/sub-issues/economic-outlook.html
+  params:
+    startPeriod: '2018'
+  optional: true
+- id: oecd_eo_cpi
+  source: oecd
+  key: OECD.ECO.MAD,DSD_EO@DF_EO,1.3/CHE+EA17+USA+DEU+FRA+ITA+GBR+JPN.CPI_YTYPCT.A
+  label: Consumer price inflation (OECD Economic Outlook)
+  unit: '%'
+  provider: OECD Economic Outlook
+  url: https://www.oecd.org/en/topics/sub-issues/economic-outlook.html
+  params:
+    startPeriod: '2018'
+  optional: true

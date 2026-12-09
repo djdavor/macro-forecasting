@@ -1,0 +1,50 @@
+title: Inflation
+freq: Q
+horizon: 8
+covid_default: false
+intro: >
+  Consumer price inflation, year-on-year, quarterly averages. Central banks target
+  y/y inflation (ECB: HICP 2%, Fed: PCE 2%, SNB: CPI 0-2%).
+variables:
+  - key: ea_hicp
+    label: Euro area HICP inflation
+    y: {id: ea_hicp_yoy}
+    exog:
+      slack: {id: ea_unemp, transform: hp_cycle}
+      core: {id: ea_core_yoy}
+      short_rate: {id: ea_euribor3m}
+      eurusd: {id: us_eurusd, transform: yoy}
+    models: [rw, ar, arima, ets, phillips, var, bvar, enet, rf, gbm, qrf]
+  - key: ea_core
+    label: Euro area core inflation (excl. energy and food)
+    y: {id: ea_core_yoy}
+    exog:
+      slack: {id: ea_unemp, transform: hp_cycle}
+      headline: {id: ea_hicp_yoy}
+      short_rate: {id: ea_euribor3m}
+    models: [rw, ar, arima, ets, phillips, var, bvar, enet, rf, gbm, qrf]
+  - key: us_cpi
+    label: US CPI inflation
+    y: {id: us_cpi, transform: yoy}
+    exog:
+      slack: {id: us_unemp, minus: {id: us_nrou}}
+      expectations: {id: us_mich}
+      short_rate: {id: us_ffr}
+    models: [rw, ar, arima, ets, phillips, var, bvar, enet, rf, gbm, qrf]
+  - key: us_core_pce
+    label: US core PCE inflation
+    y: {id: us_core_pce, transform: yoy}
+    exog:
+      slack: {id: us_unemp, minus: {id: us_nrou}}
+      expectations: {id: us_mich}
+      short_rate: {id: us_ffr}
+    models: [rw, ar, arima, ets, phillips, var, bvar, enet, rf, gbm, qrf]
+  - key: ch_cpi
+    label: Switzerland CPI inflation
+    y: {id: ch_cpi_yoy}
+    exog:
+      slack: {id: ch_gdp, transform: hp_gap, scale: -1}
+      eurchf: {id: ea_eurchf, transform: yoy}
+      short_rate: {id: ch_saron}
+    notes: ["Slack for Switzerland = minus the HP-filter output gap (no NAIRU series is public)."]
+    models: [rw, ar, arima, ets, phillips, var, bvar, enet, rf, gbm, qrf]
