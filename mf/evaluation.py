@@ -5,6 +5,7 @@ import numpy as np
 import pandas as pd
 
 from .models import get_model
+from .models.base import future_index
 
 
 def backtest(model_key: str, y: pd.Series, X: pd.DataFrame | None, h: int,
@@ -29,8 +30,11 @@ def backtest(model_key: str, y: pd.Series, X: pd.DataFrame | None, h: int,
             res = m.fit_forecast(ys, Xs, h, ctx=cs, **params)
         except Exception:  # noqa: BLE001 - a failed origin is skipped
             continue
-        actual = y.reindex(res.mean.index)
-        rows[T] = (actual - res.mean).to_numpy()
+        # Horizons count from the origin T. A model whose sample ends before T
+        # (exogenous data end earlier) forecasts from an earlier date: align on
+        # dates so that column h is always the error for period T + h.
+        fut = future_index(ys.index, h)
+        rows[T] = (y.reindex(fut) - res.mean.reindex(fut)).to_numpy()
     return pd.DataFrame(rows, index=range(1, h + 1)).T
 
 
@@ -55,7 +59,7 @@ def diebold_mariano(e1: pd.Series, e2: pd.Series, h: int = 1) -> tuple[float, fl
     if T < 5:
         return np.nan, np.nan
     dbar = d.mean()
-    gam = [np.mean((d[k:] - dbar) * (d[: T - k] - dbar)) for k in range(h)]
+    gam = [np.sum((d[k:] - dbar) * (d[: T - k] - dbar)) / T for k in range(h)]
     var = (gam[0] + 2 * sum(gam[1:])) / T
     if var <= 0:
         return np.nan, np.nan

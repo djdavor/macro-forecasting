@@ -144,8 +144,11 @@ rises when inflation rises).
 
 The chart shows the historical **prescription** (with $\rho=0$, i.e. the "notional"
 rate) against the actual rate, and the forecast. The forecast uses AR(2) paths for
-$\pi_t$ and $\tilde y_t$, plus the scenario shifts. Rules ignore the effective lower
-bound; prescriptions below zero in 2009-2021 show how much unconventional policy
+$\pi_t$ and $\tilde y_t$, plus the scenario shifts. Bands treat the rule residual
+$e_t = i_t-\rho i_{t-1}-(1-\rho)i^{\text{rule}}_t$, with $i^{\text{rule}}_t$ the
+notional rate (s.d. $\sigma_e$ over the last 40
+periods) as a shock: $\operatorname{Var}_h=\sigma_e^2\sum_{j=0}^{h-1}\rho^{2j}$.
+Rules ignore the effective lower bound; prescriptions below zero in 2009-2021 show how much unconventional policy
 (QE, forward guidance) had to do.
 """
     references = [
@@ -178,8 +181,10 @@ bound; prescriptions below zero in 2009-2021 show how much unconventional policy
             prev = rho * prev + (1 - rho) * not_f[s]
             mean[s] = prev
         idx = future_index(df.index, h)
-        dev = (df["i"] - notional).dropna()
-        sd = dev.iloc[-40:].std() * np.sqrt(np.arange(1, h + 1) / h) * (1 - rho) + 1e-9
+        # Residual of the smoothed rule e_t = i_t - rho i_{t-1} - (1-rho) notional_t
+        # (last 40 periods); its h-step variance is sigma_e^2 sum_{j<h} rho^(2j).
+        dev = (df["i"] - rho * df["i"].shift(1) - (1 - rho) * notional).dropna()
+        sd = dev.iloc[-40:].std() * np.sqrt(np.cumsum(rho ** (2 * np.arange(h)))) + 1e-9
         tab = pd.DataFrame({"inflation path": pi_f, "gap path": gap_f,
                             "notional rate": not_f, "smoothed forecast": mean}, index=idx)
         return ForecastResult(

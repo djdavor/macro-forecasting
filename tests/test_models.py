@@ -164,3 +164,53 @@ def test_descriptions_render_as_latex():
         for blk in re.findall(r"\$\$(.*?)\$\$", cls.description, re.S):
             for ln in blk.split("\n")[1:]:
                 assert not re.match(r"\s*([+\-*>#]|\d+\.)\s", ln), (k, ln)
+
+
+def test_arima_d1_drift_is_linear():
+    """With d = 1 the constant is a drift: forecast increments are constant,
+    not growing (SARIMAX trend 't' would give a quadratic trend)."""
+    rng = np.random.default_rng(1)
+    idx = pd.period_range("1950Q1", periods=300, freq="Q")
+    y = pd.Series(np.cumsum(0.5 + rng.standard_normal(300)), idx)
+    m = get_model("arima").fit_forecast(y, None, 40, p=0, d=1, q=0).mean.to_numpy()
+    steps = np.diff(m)
+    assert abs(steps[-1] - steps[0]) < 1e-6
+    assert 0.3 < steps[0] < 0.7
+
+
+def test_taylor_bands_do_not_depend_on_horizon(ar_data):
+    y, X = ar_data
+    Xr = pd.DataFrame({"inflation": y.shift(1).bfill(), "gap": X["x"]})
+    b4 = get_model("taylor").fit_forecast(y, Xr, 4).bands
+    b12 = get_model("taylor").fit_forecast(y, Xr, 12).bands
+    np.testing.assert_allclose(b4.to_numpy(), b12.iloc[:4].to_numpy())
+
+
+def test_backtest_horizons_count_from_origin():
+    """A model whose sample ends before the origin (exog ends earlier) must not
+    get its 'h = 1' error from an in-sample period."""
+    from mf.evaluation import backtest
+
+    idx = pd.period_range("1990Q1", periods=60, freq="Q")
+    y = pd.Series(np.arange(60.0), idx)
+    X = pd.DataFrame({"x": np.random.default_rng(0).standard_normal(60)}, idx)
+    X.iloc[-7:] = np.nan  # exog ends before every origin (last 4 origins: idx[-7..-4])
+    e = backtest("var", y, X, 3, n_origins=4, params={"p": 1})
+    # var sample ends at or before T-1: its 3-step forecast never reaches T+3
+    e_rw = backtest("rw", y, None, 3, n_origins=4)
+    assert len(e) == 4 and list(e.columns) == [1, 2, 3]
+    assert e[3].isna().all() and e.iloc[0, :2].notna().all()
+    np.testing.assert_allclose(e_rw[1], 1.0)  # rw: y_{T+1} - y_T
+
+
+def test_dm_hac_variance_uses_full_T():
+    from mf.evaluation import diebold_mariano
+
+    rng = np.random.default_rng(0)
+    e1, e2 = pd.Series(rng.standard_normal(50)), pd.Series(rng.standard_normal(50))
+    d = (e1**2 - e2**2).to_numpy()
+    T, dbar = len(d), d.mean()
+    g1 = np.sum((d[1:] - dbar) * (d[:-1] - dbar)) / T
+    var = (np.var(d) + 2 * g1) / T
+    stat = dbar / np.sqrt(var) * np.sqrt((T + 1 - 4 + 2 / T) / T)
+    assert abs(diebold_mariano(e1, e2, 2)[0] - stat) < 1e-10

@@ -163,8 +163,8 @@ $$\phi(L)\,(1-L)^d\, y_t = c + \theta(L)\,\varepsilon_t,\quad
 \phi(L)=1-\sum_{i=1}^{p}\phi_iL^i,\quad \theta(L)=1+\sum_{j=1}^{q}\theta_jL^j,$$
 
 with $\varepsilon_t\sim\mathcal N(0,\sigma^2)$ and $L$ the lag operator. $d=1$ models a
-unit root (shocks are permanent); $d=0$ models a stationary series that returns to
-its mean. The MA part captures short-lived shocks with few parameters. Bands are the
+unit root (shocks are permanent; $c$ is then a drift; $c=0$ when $d=2$); $d=0$
+models a stationary series that returns to its mean. The MA part captures short-lived shocks with few parameters. Bands are the
 Gaussian prediction intervals from the state-space model.
 """
 
@@ -180,7 +180,9 @@ Gaussian prediction intervals from the state-space model.
 
         y = y.dropna()
         v = y.to_numpy(float)
-        trend = "c" if d == 0 else ("t" if d == 1 else "n")
+        # SARIMAX applies the trend to the differenced series: "c" is a mean for
+        # d = 0 and a drift for d = 1 ("t" would give a quadratic trend in levels).
+        trend = "c" if d <= 1 else "n"
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
             res = SARIMAX(v, order=(p, d, q), trend=trend).fit(disp=False)
