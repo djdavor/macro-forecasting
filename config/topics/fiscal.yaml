@@ -159,16 +159,12 @@ variables:
         id: imf_balance
         column: USA
     g_nom:
-      id: imf_ngdp
-      column: USA
-      transform: pct
-      fallback:
-        combine: growth_product
-        of:
-        - id: imf_gdp
-          column: USA
-        - id: imf_infl
-          column: USA
+      combine: growth_product
+      of:
+      - id: imf_gdp
+        column: USA
+      - id: imf_infl
+        column: USA
   overlay:
     id: imf_debt
     column: USA
@@ -194,16 +190,12 @@ variables:
         id: imf_balance
         column: CHE
     g_nom:
-      id: imf_ngdp
-      column: CHE
-      transform: pct
-      fallback:
-        combine: growth_product
-        of:
-        - id: imf_gdp
-          column: CHE
-        - id: imf_infl
-          column: CHE
+      combine: growth_product
+      of:
+      - id: imf_gdp
+        column: CHE
+      - id: imf_infl
+        column: CHE
   overlay:
     id: imf_debt
     column: CHE

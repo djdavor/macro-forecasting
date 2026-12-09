@@ -10,7 +10,7 @@ import streamlit as st
 
 from mf.data import store
 from mf.models import BAND_LEVELS, REGISTRY, get_model
-from mf.topics import build_variable, topic
+from mf.topics import build_variable, covid_interpolate, topic
 
 COLORS = {"hist": "#1f3b57", "fit": "#8a9bb0", "fc": "#d1495b", "band": "209,73,91",
           "overlay": "#2a9d8f", "point": "#e9a23b"}
@@ -71,7 +71,7 @@ def forecast_figure(y: pd.Series, res, title: str, start_year: int,
         for lo, hi, a in [(BAND_LEVELS[0], BAND_LEVELS[3], 0.15), (BAND_LEVELS[1], BAND_LEVELS[2], 0.3)]:
             fig.add_trace(go.Scatter(x=anchor_x + fx + fx[::-1] + anchor_x,
                                      y=anchor_y + list(res.bands[hi]) + list(res.bands[lo])[::-1] + anchor_y,
-                                     fill="toself", fillcolor=f"rgba({COLORS['band']},{a})",
+                                     fill="toself", fillcolor=f"rgba({COLORS['band']},{a})", mode="lines",
                                      line=dict(width=0), hoverinfo="skip",
                                      name=f"{int(round((hi - lo) * 100))}% band"))
     fig.add_trace(go.Scatter(x=anchor_x + fx, y=anchor_y + list(res.mean), name="forecast",
@@ -130,10 +130,15 @@ def current_params(model, prefix: str) -> dict:
 # ---------------------------------------------------------------------------
 # Cached model run
 # ---------------------------------------------------------------------------
-def _inputs(topic_name, var_key, transform, sample_start, use_exog):
+def _inputs(topic_name, var_key, transform, sample_start, use_exog, covid=False):
     y, X, ctx, ids = build_variable(topic_name, var_key, transform)
     if y is None:
         return None, None, ctx, ids
+    if covid:
+        freq = topic(topic_name)["freq"]
+        y = covid_interpolate(y, freq)
+        if X is not None:
+            X = X.apply(lambda c: covid_interpolate(c, freq))
     y = y[y.index.year >= sample_start]
     if X is not None:
         X = X.loc[X.index.year >= sample_start]
@@ -146,17 +151,17 @@ def _inputs(topic_name, var_key, transform, sample_start, use_exog):
 
 
 @st.cache_data(show_spinner="Estimating the model ...", max_entries=200)
-def run_model(topic_name, var_key, transform, model_key, params_items, h, sample_start, use_exog):
-    y, X, ctx, _ = _inputs(topic_name, var_key, transform, sample_start, use_exog)
+def run_model(topic_name, var_key, transform, model_key, params_items, h, sample_start, use_exog, covid=False):
+    y, X, ctx, _ = _inputs(topic_name, var_key, transform, sample_start, use_exog, covid)
     m = get_model(model_key)
     return m.fit_forecast(y, X if m.uses_exog else X, h, ctx=ctx, **dict(params_items))
 
 
 @st.cache_data(show_spinner="Running the pseudo out-of-sample back-test ...", max_entries=50)
-def run_backtest(topic_name, var_key, transform, model_key, params_items, h, sample_start, use_exog, n_origins):
+def run_backtest(topic_name, var_key, transform, model_key, params_items, h, sample_start, use_exog, n_origins, covid=False):
     from mf.evaluation import backtest
 
-    y, X, ctx, _ = _inputs(topic_name, var_key, transform, sample_start, use_exog)
+    y, X, ctx, _ = _inputs(topic_name, var_key, transform, sample_start, use_exog, covid)
     return backtest(model_key, y, X, h, n_origins=n_origins, params=dict(params_items), ctx=ctx)
 
 
@@ -208,6 +213,12 @@ def render_topic(topic_name: str) -> None:
         sample_start = st.slider("Estimation sample starts in", y0, y1 - 5, min(default_start, y1 - 5), key=f"{topic_name}:ss",
                                  help="Exclude old data (structural breaks, other policy regimes).")
         show_from = st.slider("Chart starts in", y0, y1, max(y0, y1 - 15), key=f"{topic_name}:show")
+        covid = False
+        if t["freq"] in ("Q", "M"):
+            covid = st.checkbox("Interpolate the 2020 pandemic quarters", t.get("covid_default", False),
+                                key=f"{topic_name}:covid",
+                                help="Replace 2020Q1-2020Q4 by a straight line before estimation. "
+                                     "The extreme pandemic swings otherwise dominate variances and coefficients.")
         exog_all = list(X_full.columns) if X_full is not None else []
         use_exog = st.multiselect("Other variables (for VAR, BVAR and ML)", exog_all, exog_all, key=f"{topic_name}:{var_key}:ex")
         st.caption("Structural models use fixed inputs (slack, gap, inflation, FCI).")
@@ -229,7 +240,7 @@ def render_topic(topic_name: str) -> None:
             params = param_widgets(m, prefix)
             ex = use_exog_t if mk in ("var", "bvar", "enet", "rf", "gbm", "qrf") else None
             try:
-                res = run_model(topic_name, var_key, transform, mk, tuple(sorted(params.items())), h, sample_start, ex)
+                res = run_model(topic_name, var_key, transform, mk, tuple(sorted(params.items())), h, sample_start, ex, covid)
             except Exception as e:  # noqa: BLE001
                 st.error(f"The model failed: {e}")
                 with st.expander("Details"):
@@ -257,10 +268,11 @@ def render_topic(topic_name: str) -> None:
             for name, fig in res.figures.items():
                 st.plotly_chart(fig, use_container_width=True, key=f"{prefix}:{name}")
             refs = [f"Reference: {r}" for r in m.references]
-            footnotes(ids, extra_notes + refs + _sample_note(sample_start, t["freq"]))
+            cv = ["The 2020 pandemic quarters are replaced by a linear interpolation before estimation."] if covid else []
+            footnotes(ids, extra_notes + refs + cv + _sample_note(sample_start, t["freq"]))
 
     with tabs[-1]:
-        _compare_tab(topic_name, var_key, transform, model_keys, h, sample_start, use_exog_t, y_full, show_from, ids, extra_notes)
+        _compare_tab(topic_name, var_key, transform, model_keys, h, sample_start, use_exog_t, y_full, show_from, ids, extra_notes, covid)
 
 
 def _sample_note(start: int, freq: str) -> list[str]:
@@ -277,7 +289,7 @@ def _data_tab(y, X, ctx, v, show_from, ids, notes):
                                         y.autocorr(1), y.iloc[-1]]},
                              index=["first", "last", "observations", "mean", "s.d.", "min", "max",
                                     "autocorrelation(1)", "latest value"])
-        stats["value"] = stats["value"].astype(str).str.slice(0, 10)
+        stats["value"] = [str(v) if not isinstance(v, float) else f"{v:.2f}" for v in stats["value"]]
         st.dataframe(stats, use_container_width=True)
     with c2:
         from statsmodels.tsa.stattools import adfuller
@@ -305,7 +317,7 @@ def _data_tab(y, X, ctx, v, show_from, ids, notes):
     footnotes(ids, notes)
 
 
-def _compare_tab(topic_name, var_key, transform, model_keys, h, sample_start, use_exog, y, show_from, ids, notes):
+def _compare_tab(topic_name, var_key, transform, model_keys, h, sample_start, use_exog, y, show_from, ids, notes, covid=False):
     st.markdown(r"""
 **Pseudo out-of-sample comparison.** For each origin $T$ in the last $N$ periods, each model is
 estimated with data up to $T$ only and forecasts $T+1,\dots,T+h$. The table shows the root mean
@@ -327,7 +339,7 @@ difference to the random walk is significant. The models use the settings from t
         m = get_model(mk)
         prm = current_params(m, f"{topic_name}:{var_key}:{mk}")
         ex = use_exog if mk in ("var", "bvar", "enet", "rf", "gbm", "qrf") else None
-        e = run_backtest(topic_name, var_key, transform, mk, tuple(sorted(prm.items())), h, sample_start, ex, n_origins)
+        e = run_backtest(topic_name, var_key, transform, mk, tuple(sorted(prm.items())), h, sample_start, ex, n_origins, covid)
         if len(e):
             errs[REGISTRY[mk].name] = e
     if not errs:

@@ -42,8 +42,7 @@ class DynamicNelsonSiegel(Model):
 **Dynamic Nelson-Siegel** (Nelson and Siegel, 1987; Diebold and Li, 2006). The yield
 of maturity $\tau$ (years) at time $t$ is
 
-$$y_t(\tau) = \beta_{1t} + \beta_{2t}\,\frac{1-e^{-\lambda\tau}}{\lambda\tau}
-+ \beta_{3t}\left(\frac{1-e^{-\lambda\tau}}{\lambda\tau}-e^{-\lambda\tau}\right) + \varepsilon_t(\tau).$$
+$$y_t(\tau) = \beta_{1t} + \beta_{2t}\,\frac{1-e^{-\lambda\tau}}{\lambda\tau} + \beta_{3t}\left(\frac{1-e^{-\lambda\tau}}{\lambda\tau}-e^{-\lambda\tau}\right) + \varepsilon_t(\tau).$$
 
 $\beta_1$ is the **level** (long rate), $\beta_2$ the **slope** ($y(0)-y(\infty)=\beta_2$,
 negative slope coefficient = upward-sloping curve) and $\beta_3$ the **curvature**.

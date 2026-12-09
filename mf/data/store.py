@@ -93,14 +93,26 @@ def load(sid: str, column: str | None = None) -> pd.Series | None:
     return s
 
 
-def to_freq(s: pd.Series, freq: str = "Q", how: str = "mean") -> pd.Series:
-    """Aggregate to Q, M or A and return a PeriodIndex series."""
+def to_freq(s: pd.Series, freq: str = "Q", how: str = "mean", min_coverage: float = 0.7) -> pd.Series:
+    """Aggregate to Q, M or A and return a PeriodIndex series.
+
+    The last period is dropped when the data cover less than ``min_coverage``
+    of it (for example a quarter with only one month of data): a partial
+    average is not comparable with full periods.
+    """
     if s is None or s.empty:
         return s
+    freq = {"A": "Y"}.get(freq, freq)  # pandas >= 2.2 uses 'Y' for annual
     p = s.index.to_period(freq)
     g = s.groupby(p)
     out = {"mean": g.mean, "last": g.last, "sum": g.sum}[how]()
     out.index = pd.PeriodIndex(out.index, freq=freq)
+    if len(s) > 2 and len(out) > 1:
+        step = pd.Series(s.index).diff().median()
+        last = out.index[-1]
+        covered = (s.index[-1] + step - last.start_time) / (last.end_time - last.start_time)
+        if covered < min_coverage:
+            out = out.iloc[:-1]
     return out
 
 

@@ -43,8 +43,9 @@ $pb^* = \dfrac{i-g}{1+g}\,d$.
 **Baseline**: $i$, $g$ and $pb$ are the averages of the last 3 years
 ($i_t = \text{interest}_t(1+g_t)/d_{t-1}$, with interest = primary balance − overall balance).
 The sliders shift these values. **Stochastic fan chart**: joint normal shocks to
-$(i,g,pb)$ with the historical covariance of their annual changes, multiplied by the
-shock-scale slider; 1000 simulated paths.
+$(i,g,pb)$ with the historical covariance (half the covariance of the annual changes),
+multiplied by the shock-scale slider. The deviations are persistent,
+$e_t=\rho e_{t-1}+u_t$; 1000 simulated paths.
 """
     references = [
         "IMF (2022). Staff guidance note on the sovereign risk and debt sustainability framework.",
@@ -58,9 +59,10 @@ shock-scale slider; 1000 simulated paths.
             Param("dpb", "Shift in primary balance pb (pp of GDP)", "float", 0.0, -5.0, 5.0, 0.25),
             Param("sfa", "Stock-flow adjustment (pp of GDP per year)", "float", 0.0, -2.0, 2.0, 0.1),
             Param("shock_scale", "Shock scale (0 = deterministic)", "float", 1.0, 0.0, 3.0, 0.25),
+            Param("rho", "Shock persistence ρ", "float", 0.5, 0.0, 0.95, 0.05),
         ]
 
-    def fit_forecast(self, y, X, h, di=0.0, dg=0.0, dpb=0.0, sfa=0.0, shock_scale=1.0, ctx=None, **_):
+    def fit_forecast(self, y, X, h, di=0.0, dg=0.0, dpb=0.0, sfa=0.0, shock_scale=1.0, rho=0.5, ctx=None, **_):
         _ = ctx
         if X is None or not {"pb", "interest", "g_nom"} <= set(X.columns):
             raise ValueError("Debt dynamics needs X columns pb, interest, g_nom.")
@@ -75,16 +77,20 @@ shock-scale slider; 1000 simulated paths.
         d0 = df["d"].iloc[-1]
         mean = debt_path(d0, i, g, pb, sfa)
         idx = future_index(df.index, h)
+        # Innovations: first differences have variance 2*sigma^2 if levels are i.i.d.
+        # around a slowly moving mean, so halve the covariance of the differences.
         shocks = df[["i_eff", "g_nom", "pb"]].diff().dropna()
-        cov = shocks.cov().to_numpy() * shock_scale**2
+        cov = shocks.cov().to_numpy() / 2 * shock_scale**2
         rng = np.random.default_rng(0)
         paths = np.zeros((1000, h))
         if shock_scale > 0:
             L = np.linalg.cholesky(cov + 1e-9 * np.eye(3))
             for k in range(1000):
-                e = rng.standard_normal((h, 3)) @ L.T
-                # shocks are persistent: random-walk deviations from the baseline
-                e = np.cumsum(e, axis=0) * 0.5
+                u = rng.standard_normal((h, 3)) @ L.T
+                # persistent deviations from the baseline: e_t = rho e_{t-1} + u_t
+                e = np.zeros_like(u)
+                for t in range(h):
+                    e[t] = (rho * e[t - 1] if t else 0) + u[t]
                 paths[k] = debt_path(d0, i + e[:, 0], g + e[:, 1], pb + e[:, 2], sfa)
         else:
             paths[:] = mean

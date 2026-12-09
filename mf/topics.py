@@ -48,6 +48,26 @@ def apply_transform(s: pd.Series, how: str, freq: str) -> pd.Series:
     raise ValueError(f"unknown transform {how}")
 
 
+COVID_WINDOW = {"Q": ("2020Q1", "2020Q4"), "M": ("2020-03", "2020-12")}
+
+
+def covid_interpolate(s: pd.Series, freq: str) -> pd.Series:
+    """Replace the 2020 pandemic observations by a linear interpolation.
+
+    A simple way to stop a few extreme quarters from dominating the estimates
+    (compare Carriero, Clark, Marcellino and Mertens, 2024, for a model-based way).
+    """
+    if s is None or freq not in COVID_WINDOW:
+        return s
+    a, b = (pd.Period(x, freq=freq) for x in COVID_WINDOW[freq])
+    out = s.copy()
+    mask = (out.index >= a) & (out.index <= b)
+    if not mask.any() or out.index[-1] <= b:
+        return s
+    out[mask] = np.nan
+    return out.interpolate(limit_area="inside")
+
+
 def build_series(spec: dict, freq: str) -> pd.Series | None:
     """Turn a series spec into a PeriodIndex series at the topic frequency."""
     try:

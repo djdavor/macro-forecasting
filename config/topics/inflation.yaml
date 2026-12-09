@@ -1,6 +1,7 @@
 title: Inflation
 freq: Q
 horizon: 8
+covid_default: false
 intro: >
   Consumer price inflation, year-on-year, quarterly averages. Central banks target
   y/y inflation (ECB: HICP 2%, Fed: PCE 2%, SNB: CPI 0-2%).

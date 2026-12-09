@@ -15,8 +15,7 @@ import pandas as pd
 import requests
 
 SOURCES: dict[str, Callable] = {}
-UA = {"User-Agent": "macro-forecasting/0.1 (research; python-requests)"}
-TIMEOUT = 120
+TIMEOUT = 60
 
 
 def source(name: str):
@@ -40,7 +39,16 @@ def _get(url: str, params=None, min_interval: float = 0.0, retries: int = 5, **k
         if wait > 0:
             time.sleep(wait)
         _LAST_CALL[host] = time.time()
-        r = requests.get(url, params=params, headers=UA, timeout=TIMEOUT)
+        # imf.org and FRED reject or stall on custom User-Agent strings:
+        # use the requests default everywhere
+        headers = {}
+        try:
+            r = requests.get(url, params=params, headers=headers, timeout=TIMEOUT)
+        except (requests.ConnectionError, requests.Timeout):
+            if attempt >= retries:
+                raise
+            time.sleep(min(30, 2 * 2**attempt))
+            continue
         if r.status_code in (429, 500, 502, 503, 504) and attempt < retries:
             time.sleep(min(60, 3 * 2**attempt))
             continue
@@ -81,12 +89,25 @@ def fred(spec: dict) -> pd.Series:
 @source("ecb")
 def ecb(spec: dict) -> pd.Series:
     """ECB Data Portal SDMX REST API, key like 'ICP/M.U2.N.000000.4.ANR'."""
-    flow, key = spec["key"].split("/", 1)
-    df = _ecb_frame(flow, key)
-    if df["KEY"].nunique() > 1:
-        raise ValueError(f"key matches {df['KEY'].nunique()} series; use source ecb_multi")
-    return pd.Series(pd.to_numeric(df["OBS_VALUE"], errors="coerce").to_numpy(),
-                     index=parse_period(df["TIME_PERIOD"])).dropna().sort_index()
+    out = None
+    # 'splice' = older keys used for dates before the main key starts
+    # (e.g. the ECB ICP dataset was replaced by HICP in February 2026)
+    for full in [spec["key"]] + spec.get("splice", []):
+        flow, key = full.split("/", 1)
+        try:
+            df = _ecb_frame(flow, key)
+        except Exception:  # noqa: BLE001
+            if full == spec["key"] and not spec.get("splice"):
+                raise
+            continue
+        if df["KEY"].nunique() > 1:
+            raise ValueError(f"key matches {df['KEY'].nunique()} series; use source ecb_multi")
+        s = pd.Series(pd.to_numeric(df["OBS_VALUE"], errors="coerce").to_numpy(),
+                      index=parse_period(df["TIME_PERIOD"])).dropna().sort_index()
+        out = s if out is None else out.combine_first(s)
+    if out is None:
+        raise ValueError("no data for any key")
+    return out
 
 
 ECB_INTERVAL = 3.0  # seconds between ECB calls: the ECB API returns 503 when called too fast

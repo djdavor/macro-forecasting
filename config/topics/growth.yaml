@@ -4,6 +4,7 @@
 title: Growth
 freq: Q
 horizon: 8
+covid_default: true
 intro: >
   Real GDP growth. The target is quarter-on-quarter growth at an annual rate (SAAR),
   the usual way to report quarterly GDP. Change the transform in the sidebar to y/y growth.

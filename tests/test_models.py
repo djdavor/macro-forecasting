@@ -154,3 +154,13 @@ def test_registry_has_descriptions():
     for k, cls in REGISTRY.items():
         assert cls.description.strip(), k
         assert cls.name, k
+
+
+def test_descriptions_render_as_latex():
+    """A line inside $$...$$ must not start with + or - (Markdown would make a list)."""
+    import re
+
+    for k, cls in REGISTRY.items():
+        for blk in re.findall(r"\$\$(.*?)\$\$", cls.description, re.S):
+            for ln in blk.split("\n")[1:]:
+                assert not re.match(r"\s*([+\-*>#]|\d+\.)\s", ln), (k, ln)

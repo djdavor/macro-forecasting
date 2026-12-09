@@ -25,7 +25,7 @@ $$y_{t+h} = f_h\big(y_t,\dots,y_{t-p+1},\ \mathbf x_t,\dots,\mathbf x_{t-q+1}\bi
 The direct approach avoids feeding predictions back into a non-linear model.
 **Uncertainty:** bands are $\hat y_{T+h} + Q_\tau(\hat e_h)$, where $\hat e_h$ are
 out-of-sample errors from an expanding-window time-series cross-validation
-(the model never sees the future). Macro samples are small (100-250 quarters), so
+(the model never sees the future; the errors come from the last 50% of the sample). Macro samples are small (100-250 quarters), so
 regularisation (penalty, depth, number of leaves) matters much more than in
 typical ML tasks. Use the sliders to see the effect.
 """
@@ -77,7 +77,8 @@ class _DirectML(Model):
             data = pd.concat([target.rename("target"), F], axis=1).dropna()
             Xtr, ytr = data.drop(columns="target").to_numpy(), data["target"].to_numpy()
             errs = []
-            for tr, te in TimeSeriesSplit(n_splits=cv_folds).split(Xtr):
+            test_size = max(2, int(0.5 * len(Xtr) / cv_folds))  # test on the last 50% of the sample
+            for tr, te in TimeSeriesSplit(n_splits=cv_folds, test_size=test_size).split(Xtr):
                 # gap of hh-1 so the training targets do not overlap the test period
                 tr = tr[: max(len(tr) - (hh - 1), 10)]
                 est = self.make_estimator(**kw)
@@ -115,8 +116,7 @@ class ElasticNet(_DirectML):
     description = r"""
 **Elastic net regression.** Linear model with a penalty on the coefficients:
 
-$$\hat\beta_h = \arg\min_\beta \frac{1}{2T}\sum_t \big(y_{t+h}-\beta_0-\mathbf z_t'\beta\big)^2
-+ \alpha\Big(\ell\,\|\beta\|_1 + \tfrac{1-\ell}{2}\|\beta\|_2^2\Big).$$
+$$\hat\beta_h = \arg\min_\beta \frac{1}{2T}\sum_t \big(y_{t+h}-\beta_0-\mathbf z_t'\beta\big)^2 + \alpha\Big(\ell\,\|\beta\|_1 + \tfrac{1-\ell}{2}\|\beta\|_2^2\Big).$$
 
 $\ell=1$ is the **LASSO** (sets some coefficients exactly to zero: variable
 selection), $\ell=0$ is **ridge** (shrinks all coefficients). Features are standardised.
@@ -164,12 +164,12 @@ in the leaves (the "macroeconomic random forest").
 
     def params(self):
         return self.common_params() + [
-            Param("n_estimators", "Trees B", "int", 300, 50, 1000, 50),
+            Param("n_estimators", "Trees B", "int", 200, 50, 1000, 50),
             Param("max_depth", "Max depth (0 = no limit)", "int", 4, 0, 12, 1),
             Param("min_leaf", "Min samples per leaf", "int", 5, 1, 30, 1),
         ]
 
-    def make_estimator(self, n_estimators=300, max_depth=4, min_leaf=5, **_):
+    def make_estimator(self, n_estimators=200, max_depth=4, min_leaf=5, **_):
         from sklearn.ensemble import RandomForestRegressor
 
         return RandomForestRegressor(n_estimators=n_estimators, max_depth=max_depth or None,
