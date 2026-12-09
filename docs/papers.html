@@ -1,0 +1,122 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Papers - Macro forecasting lab</title>
+<script src="assets/plotly.min.js"></script>
+<script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'}};</script>
+<script async src="assets/tex-svg.js"></script>
+<style>
+body{font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;margin:0;color:#1d2733;background:#fafbfc}
+header{background:#1f3b57;color:#fff;padding:10px 24px;position:sticky;top:0;z-index:10}
+header a{color:#dfe8f1;margin-right:16px;text-decoration:none;font-size:14px}header a.on{color:#fff;font-weight:600;border-bottom:2px solid #d1495b}
+.sub{background:#eef2f6;padding:8px 24px;font-size:13px}.sub a{margin-right:14px;color:#1f3b57}.sub a.on{font-weight:700}
+main{max-width:1250px;margin:0 auto;padding:16px 24px 60px}
+h1{font-size:30px;margin:12px 0 4px}h3{margin-top:22px}
+.caption{color:#5b6b7c;font-size:13px}.caption p{margin:4px 0}
+.banner{background:#fff6e5;border:1px solid #f0d9a8;padding:8px 12px;border-radius:6px;font-size:13px;margin:10px 0}
+.settings{background:#f1f4f7;border-radius:6px;padding:8px 12px;margin:10px 0;font-size:13px;display:flex;flex-wrap:wrap;gap:4px 18px}
+.widget{font-size:13px;margin:2px 0}.widget span{color:#5b6b7c}
+.tabbar{display:flex;flex-wrap:wrap;border-bottom:1px solid #d5dde5;margin:12px 0}
+.tab{background:none;border:none;padding:8px 12px;cursor:pointer;font-size:14px;color:#33475b}
+.tab.active{color:#d1495b;border-bottom:2px solid #d1495b;font-weight:600}
+.cols{display:flex;gap:20px;flex-wrap:wrap}.col{flex:1;min-width:320px}
+details{background:#fff;border:1px solid #e1e7ee;border-radius:6px;padding:6px 14px;margin:8px 0}
+summary{cursor:pointer;font-weight:600;font-size:14px}
+.tblwrap{overflow-x:auto;margin:6px 0 14px}table{border-collapse:collapse;font-size:12.5px;background:#fff}
+th,td{border-bottom:1px solid #e6ebf0;padding:4px 10px;text-align:right}th{background:#f3f6f9}
+.box{padding:8px 12px;border-radius:6px;margin:8px 0;font-size:13px}.info{background:#eaf3fb}.warn{background:#fff6e5}.err{background:#fdecee}
+.metric{display:inline-block;margin-right:30px}.ml{font-size:13px;color:#5b6b7c}.mv{font-size:28px}.md2{font-size:13px;color:#2a9d8f}
+.chart{background:#fff;margin:6px 0}
+hr{border:none;border-top:1px solid #dde3e9;margin:22px 0 8px}
+</style><script>
+function showTab(g,i,b){var k=0,p;while((p=document.getElementById(g+'-'+k))){p.style.display=(k==i)?'block':'none';k++;}
+var bs=b.parentNode.children;for(var j=0;j<bs.length;j++)bs[j].classList.remove('active');b.classList.add('active');
+var pane=document.getElementById(g+'-'+i);pane.querySelectorAll('.js-plotly-plot').forEach(function(d){Plotly.Plots.resize(d);});
+if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([pane]);}
+</script></head><body><header><a href="index.html" class="">Overview</a><a href="growth.html" class="">Growth</a><a href="inflation.html" class="">Inflation</a><a href="rates.html" class="">Rates and markets</a><a href="policy.html" class="">Central bank policy</a><a href="fiscal.html" class="">Fiscal policy</a><a href="scenarios.html" class="">Macro scenarios</a><a href="trends.html" class="">Structural trends</a><a href="papers.html" class="on">Papers</a><a href="data_status.html" class="">Data status</a></header><main>
+<div class="banner">Static version with the default settings (exported 2026-12-09 09:51 UTC; data snapshot 2026-12-09T08:11).
+For the interactive app with sliders and back-tests, run <code>streamlit run app/main.py</code> (see the README).</div>
+<h1>Recent forecasting papers to implement</h1><div class="md"><p>Each entry: the idea, why it is relevant for a (re)insurer, and how it fits into this project.
+Items marked ✅ already have a simple version in the app.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Paper</th>
+<th>Idea</th>
+<th>Relevance</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Adrian, Boyarchenko and Giannone (2019), <em>Vulnerable Growth</em>, American Economic Review 109(4)</td>
+<td>Quantile regressions of future growth on financial conditions: the left tail moves, the median does not.</td>
+<td>Tail-risk view of the macro outlook, similar to a VaR.</td>
+<td>✅ Growth-at-risk tab</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Lenza, Moutachaker and Paredes (2023), <em>Density forecasts of inflation: a quantile random forest approach</em>, ECB Working Paper 2830</td>
+<td>Quantile regression forests give asymmetric inflation density forecasts.</td>
+<td>Inflation risk for claims (social and economic inflation) and reserves.</td>
+<td>✅ Quantile random forest tab</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Goulet Coulombe (2024), <em>The Macroeconomy as a Random Forest</em>, Journal of Applied Econometrics 39(3)</td>
+<td>Random forest whose leaves hold time-varying linear coefficients ("generalised time-varying parameters").</td>
+<td>Interpretable non-linear forecasts; regime changes.</td>
+<td>Next: extend <code>rf</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Goulet Coulombe, Leroux, Stevanovic and Surprenant (2022), <em>How is machine learning useful for macroeconomic forecasting?</em>, Journal of Applied Econometrics 37(5)</td>
+<td>Decomposes the ML gains: non-linearity helps most, especially in uncertain periods; K-fold CV is fine.</td>
+<td>Guide to which ML features to use.</td>
+<td>Partly (ML tabs)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Carriero, Clark, Marcellino and Mertens (2024), <em>Addressing COVID-19 outliers in BVARs with stochastic volatility</em>, Review of Economics and Statistics 106(5)</td>
+<td>BVAR with stochastic volatility and outlier states, so that 2020 does not distort the estimates.</td>
+<td>Robust scenario models after large shocks (pandemic, nat cat).</td>
+<td>Next: extend <code>bvar</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Clark, Huber, Koop, Marcellino and Pfarrhofer (2023), <em>Tail forecasting with multivariate Bayesian additive regression trees</em>, International Economic Review 64(3)</td>
+<td>BART inside a VAR: flexible conditional mean and heteroskedastic errors improve tail forecasts.</td>
+<td>Tail scenarios for capital models.</td>
+<td>Planned</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Bernanke and Blanchard (2025), <em>What caused the US pandemic-era inflation?</em>, AEJ: Macroeconomics 17(3)</td>
+<td>Small structural model: wages, prices, short- and long-run expectations; energy, food and shortage shocks.</td>
+<td>Structural inflation scenarios.</td>
+<td>Next: extend Phillips curve</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Ansari et al. (2024), <em>Chronos: learning the language of time series</em>, TMLR; Das et al. (2024), <em>A decoder-only foundation model for time-series forecasting (TimesFM)</em>, ICML</td>
+<td>Pre-trained "foundation" models forecast any series zero-shot.</td>
+<td>Cheap benchmark; test against BVAR on macro data.</td>
+<td>Planned (needs PyTorch)</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Faria-e-Castro and Leibovici (2024), <em>Artificial intelligence and inflation forecasts</em>, Federal Reserve Bank of St. Louis Review 106(12)</td>
+<td>LLM (PaLM) inflation forecasts vs the SPF.</td>
+<td>LLMs as forecasters: what they can and cannot do.</td>
+<td>Planned</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Diebold and Li (2006), <em>Forecasting the term structure of government bond yields</em>, Journal of Econometrics 130(2)</td>
+<td>Dynamic Nelson-Siegel with AR(1) factors.</td>
+<td>Reinvestment yields, ALM.</td>
+<td>✅ Dynamic Nelson-Siegel tab</td>
+</tr>
+</tbody>
+</table>
+<p><em>Check each citation against the journal page before you quote it.</em></p></div></main></body></html>

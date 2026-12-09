@@ -1,0 +1,733 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Fiscal policy: Switzerland: government debt (% of GDP) - Macro forecasting lab</title>
+<script src="assets/plotly.min.js"></script>
+<script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'}};</script>
+<script async src="assets/tex-svg.js"></script>
+<style>
+body{font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;margin:0;color:#1d2733;background:#fafbfc}
+header{background:#1f3b57;color:#fff;padding:10px 24px;position:sticky;top:0;z-index:10}
+header a{color:#dfe8f1;margin-right:16px;text-decoration:none;font-size:14px}header a.on{color:#fff;font-weight:600;border-bottom:2px solid #d1495b}
+.sub{background:#eef2f6;padding:8px 24px;font-size:13px}.sub a{margin-right:14px;color:#1f3b57}.sub a.on{font-weight:700}
+main{max-width:1250px;margin:0 auto;padding:16px 24px 60px}
+h1{font-size:30px;margin:12px 0 4px}h3{margin-top:22px}
+.caption{color:#5b6b7c;font-size:13px}.caption p{margin:4px 0}
+.banner{background:#fff6e5;border:1px solid #f0d9a8;padding:8px 12px;border-radius:6px;font-size:13px;margin:10px 0}
+.settings{background:#f1f4f7;border-radius:6px;padding:8px 12px;margin:10px 0;font-size:13px;display:flex;flex-wrap:wrap;gap:4px 18px}
+.widget{font-size:13px;margin:2px 0}.widget span{color:#5b6b7c}
+.tabbar{display:flex;flex-wrap:wrap;border-bottom:1px solid #d5dde5;margin:12px 0}
+.tab{background:none;border:none;padding:8px 12px;cursor:pointer;font-size:14px;color:#33475b}
+.tab.active{color:#d1495b;border-bottom:2px solid #d1495b;font-weight:600}
+.cols{display:flex;gap:20px;flex-wrap:wrap}.col{flex:1;min-width:320px}
+details{background:#fff;border:1px solid #e1e7ee;border-radius:6px;padding:6px 14px;margin:8px 0}
+summary{cursor:pointer;font-weight:600;font-size:14px}
+.tblwrap{overflow-x:auto;margin:6px 0 14px}table{border-collapse:collapse;font-size:12.5px;background:#fff}
+th,td{border-bottom:1px solid #e6ebf0;padding:4px 10px;text-align:right}th{background:#f3f6f9}
+.box{padding:8px 12px;border-radius:6px;margin:8px 0;font-size:13px}.info{background:#eaf3fb}.warn{background:#fff6e5}.err{background:#fdecee}
+.metric{display:inline-block;margin-right:30px}.ml{font-size:13px;color:#5b6b7c}.mv{font-size:28px}.md2{font-size:13px;color:#2a9d8f}
+.chart{background:#fff;margin:6px 0}
+hr{border:none;border-top:1px solid #dde3e9;margin:22px 0 8px}
+</style><script>
+function showTab(g,i,b){var k=0,p;while((p=document.getElementById(g+'-'+k))){p.style.display=(k==i)?'block':'none';k++;}
+var bs=b.parentNode.children;for(var j=0;j<bs.length;j++)bs[j].classList.remove('active');b.classList.add('active');
+var pane=document.getElementById(g+'-'+i);pane.querySelectorAll('.js-plotly-plot').forEach(function(d){Plotly.Plots.resize(d);});
+if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([pane]);}
+</script></head><body><header><a href="index.html" class="">Overview</a><a href="growth.html" class="">Growth</a><a href="inflation.html" class="">Inflation</a><a href="rates.html" class="">Rates and markets</a><a href="policy.html" class="">Central bank policy</a><a href="fiscal.html" class="on">Fiscal policy</a><a href="scenarios.html" class="">Macro scenarios</a><a href="trends.html" class="">Structural trends</a><a href="papers.html" class="">Papers</a><a href="data_status.html" class="">Data status</a></header><div class="sub"><a href="fiscal.html" class="">Euro area: government debt (% of GDP)</a><a href="fiscal-debt_de.html" class="">Germany: government debt (% of GDP)</a><a href="fiscal-debt_fr.html" class="">France: government debt (% of GDP)</a><a href="fiscal-debt_it.html" class="">Italy: government debt (% of GDP)</a><a href="fiscal-debt_es.html" class="">Spain: government debt (% of GDP)</a><a href="fiscal-debt_usa.html" class="">United States: government debt (% of GDP)</a><a href="fiscal-debt_che.html" class="on">Switzerland: government debt (% of GDP)</a></div><main>
+<div class="banner">Static version with the default settings (exported 2026-12-09 09:51 UTC; data snapshot 2026-12-09T08:11).
+For the interactive app with sliders and back-tests, run <code>streamlit run app/main.py</code> (see the README).</div>
+<h1>Fiscal policy</h1><div class="settings"><h3>Settings</h3><div class="widget"><span>Variable:</span> <b>Switzerland: government debt (% of GDP)</b></div><div class="widget"><span>Forecast horizon (periods):</span> <b>10</b></div><div class="widget"><span>Estimation sample starts in:</span> <b>1995</b></div><div class="widget"><span>Chart starts in:</span> <b>2010</b></div><div class="widget"><span>Other variables (for VAR, BVAR and ML):</span> <b>pb, interest, g_nom</b></div><div class="caption"><p>Structural models use fixed inputs (slack, gap, inflation, FCI).</p></div></div><div class="caption"><p>General government gross debt (% of GDP) and its drivers. Annual data. EU countries use Eurostat EDP data; US and Switzerland use the IMF World Economic Outlook. The dashed line is the IMF WEO projection for comparison.</p></div><div class="tabs"><div class="tabbar"><button class="tab active" onclick="showTab('tabs24',0,this)">Data</button><button class="tab" onclick="showTab('tabs24',1,this)">Debt dynamics (DSA)</button><button class="tab" onclick="showTab('tabs24',2,this)">Random walk</button><button class="tab" onclick="showTab('tabs24',3,this)">AR(p)</button><button class="tab" onclick="showTab('tabs24',4,this)">ARIMA(p,d,q)</button><button class="tab" onclick="showTab('tabs24',5,this)">Compare models</button></div><div class="pane" id="tabs24-0" style="display:block"><div class="chart"><div style="height:380px; width:100%;">                            <div id="2353da57-7a76-44ac-a500-de6183b96e65" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("2353da57-7a76-44ac-a500-de6183b96e65")) {                    Plotly.newPlot(                        "2353da57-7a76-44ac-a500-de6183b96e65",                        [{"name":"Switzerland: government debt (% of GDP)","x":["2010-01-01T00:00:00","2011-01-01T00:00:00","2012-01-01T00:00:00","2013-01-01T00:00:00","2014-01-01T00:00:00","2015-01-01T00:00:00","2016-01-01T00:00:00","2017-01-01T00:00:00","2018-01-01T00:00:00","2019-01-01T00:00:00","2020-01-01T00:00:00","2021-01-01T00:00:00","2022-01-01T00:00:00","2023-01-01T00:00:00","2024-01-01T00:00:00","2025-01-01T00:00:00"],"y":{"dtype":"f8","bdata":"zczMzMxMRUAzMzMzM3NFQM3MzMzMzEVAMzMzMzNzRUAzMzMzM3NFQM3MzMzMjEVAAAAAAAAARUAAAAAAAABFQM3MzMzMjERAAAAAAACAREBmZmZmZqZGQGZmZmZmpkVAmpmZmZmZQ0CamZmZmRlEQDMzMzMzM0RAzczMzMwMREA="},"type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"margin":{"t":50,"b":10},"title":{"text":"Switzerland: government debt (% of GDP)"},"height":380,"hovermode":"x unified"},                        {"displaylogo": false, "responsive": true}                    )                };            </script>        </div></div><div class="cols"><div class="col"><div class="md"><p><strong>Summary statistics (full sample)</strong></p></div><div class="tblwrap"><table class="dataframe tbl">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>value</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>first</th>
+      <td>1990</td>
+    </tr>
+    <tr>
+      <th>last</th>
+      <td>2025</td>
+    </tr>
+    <tr>
+      <th>observations</th>
+      <td>36</td>
+    </tr>
+    <tr>
+      <th>mean</th>
+      <td>45.61</td>
+    </tr>
+    <tr>
+      <th>s.d.</th>
+      <td>6.14</td>
+    </tr>
+    <tr>
+      <th>min</th>
+      <td>33.10</td>
+    </tr>
+    <tr>
+      <th>max</th>
+      <td>57.20</td>
+    </tr>
+    <tr>
+      <th>autocorrelation(1)</th>
+      <td>0.91</td>
+    </tr>
+    <tr>
+      <th>latest value</th>
+      <td>40.10</td>
+    </tr>
+  </tbody>
+</table></div></div><div class="col"><div class="md"><p><strong>Unit-root test (ADF, constant, AIC lags)</strong></p></div><div class="md"><p>ADF statistic -2.01, p-value 0.284. Cannot reject a unit root at 5%: consider differences (d = 1) or a random-walk prior.</p></div></div></div><div class="chart"><div style="height:380px; width:100%;">                            <div id="e4dc0499-e431-4121-b241-ab44644d705c" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("e4dc0499-e431-4121-b241-ab44644d705c")) {                    Plotly.newPlot(                        "e4dc0499-e431-4121-b241-ab44644d705c",                        [{"name":"pb","x":["2010-01-01T00:00:00","2011-01-01T00:00:00","2012-01-01T00:00:00","2013-01-01T00:00:00","2014-01-01T00:00:00","2015-01-01T00:00:00","2016-01-01T00:00:00","2017-01-01T00:00:00","2018-01-01T00:00:00","2019-01-01T00:00:00","2020-01-01T00:00:00","2021-01-01T00:00:00","2022-01-01T00:00:00","2023-01-01T00:00:00","2024-01-01T00:00:00","2025-01-01T00:00:00"],"y":{"dtype":"f8","bdata":"AsSizbM\u002f6D+S7bKzYR\u002f0P48XQ86W9OE\u002fwGbnAdrQzL+6cS4onN2LP32jv8gIj+Y\u002f3bLQ9u\u002f93z97xfK9FVjwPz10++X\u002fB\u002fU\u002fdatAegfT8j9A+VRgt5EEwFJj6qh2V\u002fG\u002fc2EYodrG8z\u002fMfcdVwnXUPzk9y6111NA\u002fKzvlSYFtyj8="},"type":"scatter"},{"name":"interest","x":["2010-01-01T00:00:00","2011-01-01T00:00:00","2012-01-01T00:00:00","2013-01-01T00:00:00","2014-01-01T00:00:00","2015-01-01T00:00:00","2016-01-01T00:00:00","2017-01-01T00:00:00","2018-01-01T00:00:00","2019-01-01T00:00:00","2020-01-01T00:00:00","2021-01-01T00:00:00","2022-01-01T00:00:00","2023-01-01T00:00:00","2024-01-01T00:00:00","2025-01-01T00:00:00"],"y":{"dtype":"f8","bdata":"0VQSaDRM3T+uHDI17ePWP1Fiuc9gHNc\u002foEwM\u002f5KX0T+2gBxcc1fLP\u002fSN\u002fiIjPMo\u002fVP86h3mVyT9I8cV49Rq\u002fP6AQhCzLTL0\u002fsB1xCt6Wsz+Axuk7toqdPwCSzSu8iJA\u002fAMilvO10oj+QqUQp8iiUP9CvPyvs9aK\u002fIDJ0CfZ8ej8="},"type":"scatter"},{"name":"g_nom","x":["2010-01-01T00:00:00","2011-01-01T00:00:00","2012-01-01T00:00:00","2013-01-01T00:00:00","2014-01-01T00:00:00","2015-01-01T00:00:00","2016-01-01T00:00:00","2017-01-01T00:00:00","2018-01-01T00:00:00","2019-01-01T00:00:00","2020-01-01T00:00:00","2021-01-01T00:00:00","2022-01-01T00:00:00","2023-01-01T00:00:00","2024-01-01T00:00:00","2025-01-01T00:00:00"],"y":{"dtype":"f8","bdata":"mKROQBNhD0A8aJHtfD\u002f7PxCrrdhfdt8\u002fSJp3nKIj+z\u002fs\u002f\u002f\u002f\u002f\u002f\u002f8DQIBCHOviNtI\u002fVM6I0t7g9z9swvUoXA8AQIGQD3o26xBAJKMBvAUS+D+BRpT2Bt8HwFDY8PRKWRtA3VgXt9EAGkCE5h2n6MgJQAjfT42X7gRABFtCPujZ\u002fD8="},"type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"margin":{"t":50,"b":10},"title":{"text":"Other variables (model inputs)"},"height":380,"hovermode":"x unified"},                        {"displaylogo": false, "responsive": true}                    )                };            </script>        </div></div><div class="md"><p><strong>Correlation with the target</strong></p></div><div class="tblwrap"><table class="dataframe tbl">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>target</th>
+      <th>pb</th>
+      <th>interest</th>
+      <th>g_nom</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>target</th>
+      <td>1</td>
+      <td>-0.13</td>
+      <td>0.75</td>
+      <td>-0.26</td>
+    </tr>
+    <tr>
+      <th>pb</th>
+      <td>-0.13</td>
+      <td>1</td>
+      <td>-0.19</td>
+      <td>0.22</td>
+    </tr>
+    <tr>
+      <th>interest</th>
+      <td>0.75</td>
+      <td>-0.19</td>
+      <td>1</td>
+      <td>0.05</td>
+    </tr>
+    <tr>
+      <th>g_nom</th>
+      <td>-0.26</td>
+      <td>0.22</td>
+      <td>0.05</td>
+      <td>1</td>
+    </tr>
+  </tbody>
+</table></div><div class="md"><hr /></div><div class="caption"><p><strong>Sources and notes</strong></p></div><div class="caption"><ol>
+<li>General government gross debt (WEO) (% of GDP). Source: International Monetary Fund, World Economic Outlook (DataMapper), <a href="https://www.imf.org/external/datamapper/GGXWDG_NGDP">GGXWDG_NGDP</a>. Last observation 2031-01-01; downloaded 2026-12-09.</li>
+<li>General government primary balance (IMF Fiscal Monitor) (% of GDP). Source: International Monetary Fund, Fiscal Monitor (DataMapper), <a href="https://www.imf.org/external/datamapper/GGXONLB_G01_GDP_PT">GGXONLB_G01_GDP_PT</a>. Last observation 2031-01-01; downloaded 2026-12-09.</li>
+<li>General government net lending/borrowing (WEO) (% of GDP). Source: International Monetary Fund, World Economic Outlook (DataMapper), <a href="https://www.imf.org/external/datamapper/GGXCNL_NGDP">GGXCNL_NGDP</a>. Last observation 2031-01-01; downloaded 2026-12-09.</li>
+<li>Real GDP growth (WEO) (%). Source: International Monetary Fund, World Economic Outlook (DataMapper), <a href="https://www.imf.org/external/datamapper/NGDP_RPCH">NGDP_RPCH</a>. Last observation 2031-01-01; downloaded 2026-12-09.</li>
+<li>Inflation, average consumer prices (WEO) (%). Source: International Monetary Fund, World Economic Outlook (DataMapper), <a href="https://www.imf.org/external/datamapper/PCPIPCH">PCPIPCH</a>. Last observation 2031-01-01; downloaded 2026-12-09.</li>
+</ol></div></div><div class="pane" id="tabs24-1" style="display:none"><details open><summary>Model description</summary><div class="md"><p><strong>Government debt accumulation equation</strong> (as in IMF and European Commission debt
+sustainability analysis). With $d_t$ the debt-to-GDP ratio, $i_t$ the effective
+nominal interest rate on debt, $g_t$ nominal GDP growth, $pb_t$ the primary balance
+(% of GDP, surplus &gt; 0) and $sfa_t$ stock-flow adjustments:</p>
+<p>$$d_t = \frac{1+i_t}{1+g_t}\,d_{t-1} - pb_t + sfa_t
+\quad\Longrightarrow\quad
+\Delta d_t \approx (i_t-g_t)\,d_{t-1} - pb_t + sfa_t .$$</p>
+<p>The <strong>snowball effect</strong> $(i-g)\,d$ makes debt rise without primary surpluses when
+$i&gt;g$. The <strong>debt-stabilising primary balance</strong> is
+$pb^* = \dfrac{i-g}{1+g}\,d$.</p>
+<p><strong>Baseline</strong>: $i$, $g$ and $pb$ are the averages of the last 3 years
+($i_t = \text{interest}_t(1+g_t)/d_{t-1}$, with interest = primary balance − overall balance).
+The sliders shift these values. <strong>Stochastic fan chart</strong>: joint normal shocks to
+$(i,g,pb)$ with the historical covariance (half the covariance of the annual changes),
+multiplied by the shock-scale slider. The deviations are persistent,
+$e_t=\rho e_{t-1}+u_t$; 1000 simulated paths.</p></div></details><div class="md"><p><strong>Sensitivity controls</strong></p></div><div class="cols"><div class="col"><div class="widget"><span>Shift in interest rate i (pp):</span> <b>0.0</b></div><div class="widget"><span>Stock-flow adjustment (pp of GDP per year):</span> <b>0.0</b></div></div><div class="col"><div class="widget"><span>Shift in nominal growth g (pp):</span> <b>0.0</b></div><div class="widget"><span>Shock scale (0 = deterministic):</span> <b>1.0</b></div></div><div class="col"><div class="widget"><span>Shift in primary balance pb (pp of GDP):</span> <b>0.0</b></div><div class="widget"><span>Shock persistence ρ:</span> <b>0.5</b></div></div></div><div class="chart"><div style="height:440px; width:100%;">                            <div id="b79fbf66-6d77-4798-bed4-8cd6fa57a1bb" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("b79fbf66-6d77-4798-bed4-8cd6fa57a1bb")) {                    Plotly.newPlot(                        "b79fbf66-6d77-4798-bed4-8cd6fa57a1bb",                        [{"line":{"color":"#1f3b57","width":2},"name":"actual","x":["2010-01-01T00:00:00","2011-01-01T00:00:00","2012-01-01T00:00:00","2013-01-01T00:00:00","2014-01-01T00:00:00","2015-01-01T00:00:00","2016-01-01T00:00:00","2017-01-01T00:00:00","2018-01-01T00:00:00","2019-01-01T00:00:00","2020-01-01T00:00:00","2021-01-01T00:00:00","2022-01-01T00:00:00","2023-01-01T00:00:00","2024-01-01T00:00:00","2025-01-01T00:00:00"],"y":{"dtype":"f8","bdata":"zczMzMxMRUAzMzMzM3NFQM3MzMzMzEVAMzMzMzNzRUAzMzMzM3NFQM3MzMzMjEVAAAAAAAAARUAAAAAAAABFQM3MzMzMjERAAAAAAACAREBmZmZmZqZGQGZmZmZmpkVAmpmZmZmZQ0CamZmZmRlEQDMzMzMzM0RAzczMzMwMREA="},"type":"scatter"},{"fill":"toself","fillcolor":"rgba(209,73,91,0.15)","hoverinfo":"skip","line":{"width":0},"mode":"lines","name":"90% band","x":["2025-01-01T00:00:00","2026-01-01T00:00:00","2027-01-01T00:00:00","2028-01-01T00:00:00","2029-01-01T00:00:00","2030-01-01T00:00:00","2031-01-01T00:00:00","2032-01-01T00:00:00","2033-01-01T00:00:00","2034-01-01T00:00:00","2035-01-01T00:00:00","2035-01-01T00:00:00","2034-01-01T00:00:00","2033-01-01T00:00:00","2032-01-01T00:00:00","2031-01-01T00:00:00","2030-01-01T00:00:00","2029-01-01T00:00:00","2028-01-01T00:00:00","2027-01-01T00:00:00","2026-01-01T00:00:00","2025-01-01T00:00:00"],"y":[40.1,41.2074081248012,41.8315070019951,42.27748857115126,42.18981328223467,42.369916735343,42.13568449224902,42.02352558346836,41.674639915450236,40.96707510971935,40.70647170479714,18.544896879278387,19.98988871820106,21.40876982942162,23.049417846847174,24.8770660610655,26.42354594871408,28.538927591094964,30.875394110976842,33.46561707069644,36.47556147685709,40.1],"type":"scatter"},{"fill":"toself","fillcolor":"rgba(209,73,91,0.3)","hoverinfo":"skip","line":{"width":0},"mode":"lines","name":"68% band","x":["2025-01-01T00:00:00","2026-01-01T00:00:00","2027-01-01T00:00:00","2028-01-01T00:00:00","2029-01-01T00:00:00","2030-01-01T00:00:00","2031-01-01T00:00:00","2032-01-01T00:00:00","2033-01-01T00:00:00","2034-01-01T00:00:00","2035-01-01T00:00:00","2035-01-01T00:00:00","2034-01-01T00:00:00","2033-01-01T00:00:00","2032-01-01T00:00:00","2031-01-01T00:00:00","2030-01-01T00:00:00","2029-01-01T00:00:00","2028-01-01T00:00:00","2027-01-01T00:00:00","2026-01-01T00:00:00","2025-01-01T00:00:00"],"y":[40.1,40.295745821091934,40.20723192702679,39.73105730678655,39.36144880999362,38.82633741982809,38.32117099850638,37.697807379030756,36.938055609005424,36.3897022705269,35.68471506126852,22.12939644655064,23.520421123842663,24.79547217796462,26.493887916868314,27.901318139432956,29.569426830661964,31.251416964311467,33.13843342721557,34.99616958001437,37.368571657675254,40.1],"type":"scatter"},{"line":{"color":"#d1495b","width":2.5},"mode":"lines+markers","name":"forecast","x":["2025-01-01T00:00:00","2026-01-01T00:00:00","2027-01-01T00:00:00","2028-01-01T00:00:00","2029-01-01T00:00:00","2030-01-01T00:00:00","2031-01-01T00:00:00","2032-01-01T00:00:00","2033-01-01T00:00:00","2034-01-01T00:00:00","2035-01-01T00:00:00"],"y":[40.1,38.83731091858529,37.60609927430652,36.405580369597835,35.2349890685326,34.09357930917349,32.980623628079115,31.895412696664135,30.837254869117434,29.80547574159022,28.79941772237301],"type":"scatter"},{"line":{"color":"#2a9d8f","dash":"dash"},"name":"IMF WEO projection","x":["2010-01-01T00:00:00","2011-01-01T00:00:00","2012-01-01T00:00:00","2013-01-01T00:00:00","2014-01-01T00:00:00","2015-01-01T00:00:00","2016-01-01T00:00:00","2017-01-01T00:00:00","2018-01-01T00:00:00","2019-01-01T00:00:00","2020-01-01T00:00:00","2021-01-01T00:00:00","2022-01-01T00:00:00","2023-01-01T00:00:00","2024-01-01T00:00:00","2025-01-01T00:00:00","2026-01-01T00:00:00","2027-01-01T00:00:00","2028-01-01T00:00:00","2029-01-01T00:00:00","2030-01-01T00:00:00","2031-01-01T00:00:00"],"y":{"dtype":"f8","bdata":"zczMzMxMRUAzMzMzM3NFQM3MzMzMzEVAMzMzMzNzRUAzMzMzM3NFQM3MzMzMjEVAAAAAAAAARUAAAAAAAABFQM3MzMzMjERAAAAAAACAREBmZmZmZqZGQGZmZmZmpkVAmpmZmZmZQ0CamZmZmRlEQDMzMzMzM0RAzczMzMwMREBmZmZmZiZDQGZmZmZm5kJAzczMzMyMQkAAAAAAAIBCQJqZmZmZGUJAMzMzMzPzQUA="},"type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"margin":{"t":50,"b":10},"legend":{"orientation":"h","y":-0.15},"title":{"text":"Switzerland: government debt (% of GDP): Debt dynamics (DSA)"},"height":440,"hovermode":"x unified"},                        {"displaylogo": false, "responsive": true}                    )                };            </script>        </div></div><div class="cols"><div class="col"><div class="md"><p><strong>Forecast</strong></p></div><div class="tblwrap"><table class="dataframe tbl">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>forecast</th>
+      <th>q5</th>
+      <th>q16</th>
+      <th>q84</th>
+      <th>q95</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>2026</th>
+      <td>38.84</td>
+      <td>36.48</td>
+      <td>37.37</td>
+      <td>40.3</td>
+      <td>41.21</td>
+    </tr>
+    <tr>
+      <th>2027</th>
+      <td>37.61</td>
+      <td>33.47</td>
+      <td>35</td>
+      <td>40.21</td>
+      <td>41.83</td>
+    </tr>
+    <tr>
+      <th>2028</th>
+      <td>36.41</td>
+      <td>30.88</td>
+      <td>33.14</td>
+      <td>39.73</td>
+      <td>42.28</td>
+    </tr>
+    <tr>
+      <th>2029</th>
+      <td>35.23</td>
+      <td>28.54</td>
+      <td>31.25</td>
+      <td>39.36</td>
+      <td>42.19</td>
+    </tr>
+    <tr>
+      <th>2030</th>
+      <td>34.09</td>
+      <td>26.42</td>
+      <td>29.57</td>
+      <td>38.83</td>
+      <td>42.37</td>
+    </tr>
+    <tr>
+      <th>2031</th>
+      <td>32.98</td>
+      <td>24.88</td>
+      <td>27.9</td>
+      <td>38.32</td>
+      <td>42.14</td>
+    </tr>
+    <tr>
+      <th>2032</th>
+      <td>31.9</td>
+      <td>23.05</td>
+      <td>26.49</td>
+      <td>37.7</td>
+      <td>42.02</td>
+    </tr>
+    <tr>
+      <th>2033</th>
+      <td>30.84</td>
+      <td>21.41</td>
+      <td>24.8</td>
+      <td>36.94</td>
+      <td>41.67</td>
+    </tr>
+    <tr>
+      <th>2034</th>
+      <td>29.81</td>
+      <td>19.99</td>
+      <td>23.52</td>
+      <td>36.39</td>
+      <td>40.97</td>
+    </tr>
+    <tr>
+      <th>2035</th>
+      <td>28.8</td>
+      <td>18.54</td>
+      <td>22.13</td>
+      <td>35.68</td>
+      <td>40.71</td>
+    </tr>
+  </tbody>
+</table></div></div><div class="col"><div class="md"><p><strong>Assumptions</strong></p></div><div class="tblwrap"><table class="dataframe tbl">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>value</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>debt last year (% GDP)</th>
+      <td>40.1</td>
+    </tr>
+    <tr>
+      <th>i (effective, %)</th>
+      <td>-0.009</td>
+    </tr>
+    <tr>
+      <th>g (nominal, %)</th>
+      <td>2.548</td>
+    </tr>
+    <tr>
+      <th>i − g (pp)</th>
+      <td>-2.556</td>
+    </tr>
+    <tr>
+      <th>primary balance (% GDP)</th>
+      <td>0.263</td>
+    </tr>
+    <tr>
+      <th>debt-stabilising pb* (% GDP)</th>
+      <td>-1</td>
+    </tr>
+    <tr>
+      <th>debt in 2035</th>
+      <td>28.799</td>
+    </tr>
+  </tbody>
+</table></div></div></div><div class="chart"><div style="height:320px; width:100%;">                            <div id="22f58aa2-ac4c-40f2-a188-c65db5f491c4" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("22f58aa2-ac4c-40f2-a188-c65db5f491c4")) {                    Plotly.newPlot(                        "22f58aa2-ac4c-40f2-a188-c65db5f491c4",                        [{"name":"i_eff","x":["1996","1997","1998","1999","2000","2001","2002","2003","2004","2005","2006","2007","2008","2009","2010","2011","2012","2013","2014","2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"y":{"dtype":"f8","bdata":"xMbHWESz+T+evP+1ENH6P29craehSPw\u002fptg4\u002fKqOAEAFMm0HYOv\u002fP9Wr+vosffs\u002fBlZ1sDkp\u002fT9Z7FEBHyr5P4FE\u002fH8qUPk\u002fJQbD8boj+D9B0PGsF3D5P17GPByAUfM\u002fFDYnzTAJ8j9Yd\u002fAQS1TxP7ZGhDmkLvE\u002fbsSAVfpS6z9ZuB60cRHrP9WvholAhOQ\u002fkfRmQ+hU4D+cPT5+8anePyo6fxtkH94\u002fQt7PUwLj0j8945+fmi3SP6ShLqyXMMg\u002fg+PhT895sT\u002fXJaXUUX+jPzzWz0u5srY\u002frGxovQKLqj8OOWFNLjO4v7C3UtfNr5A\u002f"},"type":"scatter"},{"name":"g_nom","x":["1996","1997","1998","1999","2000","2001","2002","2003","2004","2005","2006","2007","2008","2009","2010","2011","2012","2013","2014","2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"y":{"dtype":"f8","bdata":"tLuWkA969j\u002fUqfHSTeIEQIaZmZmZmQVAZk8eFmpNA0B\u002f5PIf0m8VQBiwcmiR7QRAqCoYldQJ8D+ws+pztRXTP3jC9ShcjwpAhmzn+6nxEEApgLdAgmIVQLXz\u002fdR46RJAyKNwPQrXE0DzUbgehesDwJikTkATYQ9APGiR7Xw\u002f+z8Qq63YX3bfP0iad5yiI\u002fs\u002f7P\u002f\u002f\u002f\u002f\u002f\u002fA0CAQhzr4jbSP1TOiNLe4Pc\u002fbML1KFwPAECBkA96NusQQCSjAbwFEvg\u002fgUaU9gbfB8BQ2PD0SlkbQN1YF7fRABpAhOYdp+jICUAI30+Nl+4EQARbQj7o2fw\u002f"},"type":"scatter"},{"name":"i - g","x":["1996","1997","1998","1999","2000","2001","2002","2003","2004","2005","2006","2007","2008","2009","2010","2011","2012","2013","2014","2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"y":{"dtype":"f8","bdata":"gFiIQabJyT8ULsffFeftvzqtCxcj1e2\u002fALYrz\u002fj11b\u002f8Ly889OkKwLZo1avru+y\u002fvFa6Nso+6j9tP1eksWT0P29A79GNzvu\u002f+lXtfnbRBcAyGPaq+AwOwDuE3ZsxKgzAhqxNFHypDsCfjTCnqpUMQD2BjCPByQbACgyihf8r67+ixY+Pg6zWP15CtFeC4fC\u002fkIVM3ovV\u002f7849kMmHebIP8r\u002fqMsFWfC\u002fSI33vPdl+7+aJCuguZAPwPDOe8byC\u002fW\u002fnVUTcdVqCEAEjkdRTDIbwIQZ6NEGphnA0UQonLxeCcDQ6Lr\u002fMLAFwCUQ5QYpl\u002fy\u002f"},"type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"shapes":[{"line":{"color":"grey"},"type":"line","x0":0,"x1":1,"xref":"x domain","y0":0,"y1":0,"yref":"y"}],"title":{"text":"Effective interest rate, nominal growth and i \u2212 g (%)"},"height":320},                        {"displaylogo": false, "responsive": true}                    )                };            </script>        </div></div><div class="chart"><div style="height:340px; width:100%;">                            <div id="33371de4-6469-4772-a434-a5b69019d250" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("33371de4-6469-4772-a434-a5b69019d250")) {                    Plotly.newPlot(                        "33371de4-6469-4772-a434-a5b69019d250",                        [{"name":"snowball (i\u2212g)d\u002f(1+g)","x":["1997","1998","1999","2000","2001","2002","2003","2004","2005","2006","2007","2008","2009","2010","2011","2012","2013","2014","2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"y":{"dtype":"f8","bdata":"ipAvMseM3b+jPspricrev5IMPJVjwse\u002fKYCXvRGR+r+aJERdyxDdv5dXnvuKZto\u002fIsZGbOUt5z82wgK27U3uv9sRzDoZ8ve\u002f42YTHPrr\u002fr+u2bNuh8P5vwRmGcRO0fq\u002f73S+Zi8W+z+x6iQCn23zv8OGqp9Fw9a\u002fD9Xu4Ohbwz9HDtanAfPcvy7xskDEpeq\u002f\u002fZp0GHhNtT\u002f5zdjR4sTbvxye9bXIj+a\u002feKB0IFtw+b97LAC1QAvhv8\u002fuH0NVo\u002fQ\u002fIzt\u002fpSkQB8DA5StdGNsEwLVeTMThRPO\u002f4F5T9SP+8L+ODLyYIbHmvw=="},"type":"bar"},{"name":"\u2212 primary balance","x":["1997","1998","1999","2000","2001","2002","2003","2004","2005","2006","2007","2008","2009","2010","2011","2012","2013","2014","2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"y":{"dtype":"f8","bdata":"WCMs1sKM9z\u002feepx1ntDYP99sLVY1v94\u002fd5zflMeN9L86UozJYhrxv0LaBlYBEek\u002f5FbL3p0y4D9bSIEhmTbhP3vN+VhzLM2\u002fV9MXtzvj+b88ceDtv6L9v3JK\u002fXX4VwLAm8FTQYHP8b8CxKLNsz\u002fov5LtsrNhH\u002fS\u002fjxdDzpb04b\u002fAZucB2tDMP7pxLiic3Yu\u002ffaO\u002fyAiP5r\u002fdstD27\u002f3fv3vF8r0VWPC\u002fPXT75f8H9b91q0B6B9Pyv0D5VGC3kQRAUmPqqHZX8T9zYRih2sbzv8x9x1XCddS\u002fOT3LrXXU0L8rO+VJgW3Kvw=="},"type":"bar"},{"name":"residual (sfa)","x":["1997","1998","1999","2000","2001","2002","2003","2004","2005","2006","2007","2008","2009","2010","2011","2012","2013","2014","2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"y":{"dtype":"f8","bdata":"io0swzuj9D+o6\u002fiRcPIDQAMgpaTzjg3AgMFu3J\u002fCBkACBw8d8BPbPw8MUvJDBBRAw0G82HTj\u002fr9uI6ewEPL0P3a0FFpYaPS\u002fUsnQfMv+BcDqSpRcR2b3P\u002fIxOB+DExFA6ozoRYrWA8BIZgzXFmnRPwNcauj\u002fnP4\u002fZuQ2fgHC8T8ZcuolOELev\u002fWqU7E6Fes\u002fnXYXLMBL6j9Wy3k7J0fFv4mU7Rj6n\u002fs\u002fKtcEUPoIAEASKCc7Dr\u002f5P8CtCyQjGNw\u002fYGhf7xq5yb80sqX4OHLQvxQf3ywpMQRATmH5k3Rm+D\u002fZwZtR6LLjPw=="},"type":"bar"},{"line":{"color":"black"},"mode":"lines+markers","name":"change in debt","x":["1997","1998","1999","2000","2001","2002","2003","2004","2005","2006","2007","2008","2009","2010","2011","2012","2013","2014","2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"y":{"dtype":"f8","bdata":"YGZmZmZmAkAwMzMzMzMDQDAzMzMzMwvAAJqZmZmZub+gmZmZmZnxv9DMzMzMzBhAgGZmZmZm5r8AzczMzMzsPwAAAAAAAAjAODMzMzMzGcAAAAAAAAAAwIAzMzMzM9M\u002fgGZmZmZm\u002fr8gMzMzMzP7vwAzMzMzM9M\u002fgGZmZmZm5j+AZmZmZmbmvwAAAAAAAAAAAJqZmZmZyT+gmZmZmZnxvwAAAAAAAAAAwMzMzMzM7L8AmpmZmZm5vzAzMzMzMxFAAAAAAAAAAMBgZmZmZmYQwAAAAAAAAPA\u002fAJmZmZmZyT8AMzMzMzPTvw=="},"type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"barmode":"relative","title":{"text":"Decomposition of the annual change in debt (pp of GDP)"},"height":340},                        {"displaylogo": false, "responsive": true}                    )                };            </script>        </div></div><div class="md"><hr /></div><div class="caption"><p><strong>Sources and notes</strong></p></div><div class="caption"><ol>
+<li>General government gross debt (WEO) (% of GDP). Source: International Monetary Fund, World Economic Outlook (DataMapper), <a href="https://www.imf.org/external/datamapper/GGXWDG_NGDP">GGXWDG_NGDP</a>. Last observation 2031-01-01; downloaded 2026-12-09.</li>
+<li>General government primary balance (IMF Fiscal Monitor) (% of GDP). Source: International Monetary Fund, Fiscal Monitor (DataMapper), <a href="https://www.imf.org/external/datamapper/GGXONLB_G01_GDP_PT">GGXONLB_G01_GDP_PT</a>. Last observation 2031-01-01; downloaded 2026-12-09.</li>
+<li>General government net lending/borrowing (WEO) (% of GDP). Source: International Monetary Fund, World Economic Outlook (DataMapper), <a href="https://www.imf.org/external/datamapper/GGXCNL_NGDP">GGXCNL_NGDP</a>. Last observation 2031-01-01; downloaded 2026-12-09.</li>
+<li>Real GDP growth (WEO) (%). Source: International Monetary Fund, World Economic Outlook (DataMapper), <a href="https://www.imf.org/external/datamapper/NGDP_RPCH">NGDP_RPCH</a>. Last observation 2031-01-01; downloaded 2026-12-09.</li>
+<li>Inflation, average consumer prices (WEO) (%). Source: International Monetary Fund, World Economic Outlook (DataMapper), <a href="https://www.imf.org/external/datamapper/PCPIPCH">PCPIPCH</a>. Last observation 2031-01-01; downloaded 2026-12-09.</li>
+<li>Reference: IMF (2022). Staff guidance note on the sovereign risk and debt sustainability framework.</li>
+<li>Reference: Blanchard, O. (2019). Public debt and low interest rates. AER 109(4).</li>
+<li>Estimation sample starts in 1995. Frequency: annual; higher-frequency data are averaged over the period. Data are the latest vintage (not real-time).</li>
+</ol></div></div><div class="pane" id="tabs24-2" style="display:none"><details open><summary>Model description</summary><div class="md"><p><strong>Random walk (no-change) forecast.</strong> The forecast for all horizons is the
+average of the last $k$ observations:</p>
+<p>$$\hat y_{T+h|T} = \frac{1}{k}\sum_{j=0}^{k-1} y_{T-j}, \qquad h = 1,\dots,H.$$</p>
+<p>With $k=1$ this is the pure random walk $y_t = y_{t-1} + \varepsilon_t$,
+$\varepsilon_t \sim \mathcal N(0,\sigma^2)$. With $k=4$ on quarterly inflation it is the
+Atkeson-Ohanian (2001) benchmark. The forecast error variance grows linearly in $h$:
+$\operatorname{Var}(y_{T+h}-\hat y_{T+h|T}) = h\,\sigma^2$, with $\sigma$ estimated
+from the first differences. A random walk is the standard benchmark: a good model
+must have a smaller out-of-sample error than this forecast.</p></div></details><div class="md"><p><strong>Sensitivity controls</strong></p></div><div class="cols"><div class="col"><div class="widget"><span>Average over last k periods:</span> <b>1</b></div></div><div class="col"><div class="widget"><span>Include drift:</span> <b>False</b></div></div></div><div class="chart"><div style="height:440px; width:100%;">                            <div id="6c215aa9-c1b5-438d-a8f2-01a48cfd97a3" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("6c215aa9-c1b5-438d-a8f2-01a48cfd97a3")) {                    Plotly.newPlot(                        "6c215aa9-c1b5-438d-a8f2-01a48cfd97a3",                        [{"line":{"color":"#1f3b57","width":2},"name":"actual","x":["2010-01-01T00:00:00","2011-01-01T00:00:00","2012-01-01T00:00:00","2013-01-01T00:00:00","2014-01-01T00:00:00","2015-01-01T00:00:00","2016-01-01T00:00:00","2017-01-01T00:00:00","2018-01-01T00:00:00","2019-01-01T00:00:00","2020-01-01T00:00:00","2021-01-01T00:00:00","2022-01-01T00:00:00","2023-01-01T00:00:00","2024-01-01T00:00:00","2025-01-01T00:00:00"],"y":{"dtype":"f8","bdata":"zczMzMxMRUAzMzMzM3NFQM3MzMzMzEVAMzMzMzNzRUAzMzMzM3NFQM3MzMzMjEVAAAAAAAAARUAAAAAAAABFQM3MzMzMjERAAAAAAACAREBmZmZmZqZGQGZmZmZmpkVAmpmZmZmZQ0CamZmZmRlEQDMzMzMzM0RAzczMzMwMREA="},"type":"scatter"},{"line":{"color":"#8a9bb0","dash":"dot","width":1},"name":"fitted \u002f in-sample","x":["2010-01-01T00:00:00","2011-01-01T00:00:00","2012-01-01T00:00:00","2013-01-01T00:00:00","2014-01-01T00:00:00","2015-01-01T00:00:00","2016-01-01T00:00:00","2017-01-01T00:00:00","2018-01-01T00:00:00","2019-01-01T00:00:00","2020-01-01T00:00:00","2021-01-01T00:00:00","2022-01-01T00:00:00","2023-01-01T00:00:00","2024-01-01T00:00:00","2025-01-01T00:00:00"],"y":{"dtype":"f8","bdata":"ZmZmZmYmRkDNzMzMzExFQDMzMzMzc0VAzczMzMzMRUAzMzMzM3NFQDMzMzMzc0VAzczMzMyMRUAAAAAAAABFQAAAAAAAAEVAzczMzMyMREAAAAAAAIBEQGZmZmZmpkZAZmZmZmamRUCamZmZmZlDQJqZmZmZGURAMzMzMzMzREA="},"type":"scatter"},{"fill":"toself","fillcolor":"rgba(209,73,91,0.15)","hoverinfo":"skip","line":{"width":0},"mode":"lines","name":"90% band","x":["2025-01-01T00:00:00","2026-01-01T00:00:00","2027-01-01T00:00:00","2028-01-01T00:00:00","2029-01-01T00:00:00","2030-01-01T00:00:00","2031-01-01T00:00:00","2032-01-01T00:00:00","2033-01-01T00:00:00","2034-01-01T00:00:00","2035-01-01T00:00:00","2035-01-01T00:00:00","2034-01-01T00:00:00","2033-01-01T00:00:00","2032-01-01T00:00:00","2031-01-01T00:00:00","2030-01-01T00:00:00","2029-01-01T00:00:00","2028-01-01T00:00:00","2027-01-01T00:00:00","2026-01-01T00:00:00","2025-01-01T00:00:00"],"y":[40.1,44.02616698351047,45.65243859622197,46.90032069443957,47.952333967020934,48.879176266144704,49.717105754562866,50.48766144408133,51.20487719244394,51.878500950531404,52.51563014204583,27.68436985795417,28.321499049468592,28.99512280755606,29.71233855591867,30.482894245437137,31.320823733855296,32.24766603297906,33.29967930556043,34.54756140377803,36.17383301648953,40.1],"type":"scatter"},{"fill":"toself","fillcolor":"rgba(209,73,91,0.3)","hoverinfo":"skip","line":{"width":0},"mode":"lines","name":"68% band","x":["2025-01-01T00:00:00","2026-01-01T00:00:00","2027-01-01T00:00:00","2028-01-01T00:00:00","2029-01-01T00:00:00","2030-01-01T00:00:00","2031-01-01T00:00:00","2032-01-01T00:00:00","2033-01-01T00:00:00","2034-01-01T00:00:00","2035-01-01T00:00:00","2035-01-01T00:00:00","2034-01-01T00:00:00","2033-01-01T00:00:00","2032-01-01T00:00:00","2031-01-01T00:00:00","2030-01-01T00:00:00","2029-01-01T00:00:00","2028-01-01T00:00:00","2027-01-01T00:00:00","2026-01-01T00:00:00","2025-01-01T00:00:00"],"y":[40.1,42.473711340373896,43.456934770715584,44.21138864403001,44.84742268074779,45.40777991603817,45.914381580573966,46.38024989088312,46.81386954143116,47.221134021121685,47.60633434335271,32.593665656647296,32.97886597887832,33.38613045856884,33.81975010911688,34.28561841942604,34.79222008396183,35.35257731925221,35.988611355969994,36.74306522928442,37.72628865962611,40.1],"type":"scatter"},{"line":{"color":"#d1495b","width":2.5},"mode":"lines+markers","name":"forecast","x":["2025-01-01T00:00:00","2026-01-01T00:00:00","2027-01-01T00:00:00","2028-01-01T00:00:00","2029-01-01T00:00:00","2030-01-01T00:00:00","2031-01-01T00:00:00","2032-01-01T00:00:00","2033-01-01T00:00:00","2034-01-01T00:00:00","2035-01-01T00:00:00"],"y":[40.1,40.1,40.1,40.1,40.1,40.1,40.1,40.1,40.1,40.1,40.1],"type":"scatter"},{"line":{"color":"#2a9d8f","dash":"dash"},"name":"IMF WEO projection","x":["2010-01-01T00:00:00","2011-01-01T00:00:00","2012-01-01T00:00:00","2013-01-01T00:00:00","2014-01-01T00:00:00","2015-01-01T00:00:00","2016-01-01T00:00:00","2017-01-01T00:00:00","2018-01-01T00:00:00","2019-01-01T00:00:00","2020-01-01T00:00:00","2021-01-01T00:00:00","2022-01-01T00:00:00","2023-01-01T00:00:00","2024-01-01T00:00:00","2025-01-01T00:00:00","2026-01-01T00:00:00","2027-01-01T00:00:00","2028-01-01T00:00:00","2029-01-01T00:00:00","2030-01-01T00:00:00","2031-01-01T00:00:00"],"y":{"dtype":"f8","bdata":"zczMzMxMRUAzMzMzM3NFQM3MzMzMzEVAMzMzMzNzRUAzMzMzM3NFQM3MzMzMjEVAAAAAAAAARUAAAAAAAABFQM3MzMzMjERAAAAAAACAREBmZmZmZqZGQGZmZmZmpkVAmpmZmZmZQ0CamZmZmRlEQDMzMzMzM0RAzczMzMwMREBmZmZmZiZDQGZmZmZm5kJAzczMzMyMQkAAAAAAAIBCQJqZmZmZGUJAMzMzMzPzQUA="},"type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"margin":{"t":50,"b":10},"legend":{"orientation":"h","y":-0.15},"title":{"text":"Switzerland: government debt (% of GDP): Random walk"},"height":440,"hovermode":"x unified"},                        {"displaylogo": false, "responsive": true}                    )                };            </script>        </div></div><div class="caption"><p>sigma of first differences = 2.387</p></div><div class="cols"><div class="col"><div class="md"><p><strong>Forecast</strong></p></div><div class="tblwrap"><table class="dataframe tbl">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>forecast</th>
+      <th>q5</th>
+      <th>q16</th>
+      <th>q84</th>
+      <th>q95</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>2026</th>
+      <td>40.1</td>
+      <td>36.17</td>
+      <td>37.73</td>
+      <td>42.47</td>
+      <td>44.03</td>
+    </tr>
+    <tr>
+      <th>2027</th>
+      <td>40.1</td>
+      <td>34.55</td>
+      <td>36.74</td>
+      <td>43.46</td>
+      <td>45.65</td>
+    </tr>
+    <tr>
+      <th>2028</th>
+      <td>40.1</td>
+      <td>33.3</td>
+      <td>35.99</td>
+      <td>44.21</td>
+      <td>46.9</td>
+    </tr>
+    <tr>
+      <th>2029</th>
+      <td>40.1</td>
+      <td>32.25</td>
+      <td>35.35</td>
+      <td>44.85</td>
+      <td>47.95</td>
+    </tr>
+    <tr>
+      <th>2030</th>
+      <td>40.1</td>
+      <td>31.32</td>
+      <td>34.79</td>
+      <td>45.41</td>
+      <td>48.88</td>
+    </tr>
+    <tr>
+      <th>2031</th>
+      <td>40.1</td>
+      <td>30.48</td>
+      <td>34.29</td>
+      <td>45.91</td>
+      <td>49.72</td>
+    </tr>
+    <tr>
+      <th>2032</th>
+      <td>40.1</td>
+      <td>29.71</td>
+      <td>33.82</td>
+      <td>46.38</td>
+      <td>50.49</td>
+    </tr>
+    <tr>
+      <th>2033</th>
+      <td>40.1</td>
+      <td>29</td>
+      <td>33.39</td>
+      <td>46.81</td>
+      <td>51.2</td>
+    </tr>
+    <tr>
+      <th>2034</th>
+      <td>40.1</td>
+      <td>28.32</td>
+      <td>32.98</td>
+      <td>47.22</td>
+      <td>51.88</td>
+    </tr>
+    <tr>
+      <th>2035</th>
+      <td>40.1</td>
+      <td>27.68</td>
+      <td>32.59</td>
+      <td>47.61</td>
+      <td>52.52</td>
+    </tr>
+  </tbody>
+</table></div></div><div class="col"></div></div><div class="md"><hr /></div><div class="caption"><p><strong>Sources and notes</strong></p></div><div class="caption"><ol>
+<li>General government gross debt (WEO) (% of GDP). Source: International Monetary Fund, World Economic Outlook (DataMapper), <a href="https://www.imf.org/external/datamapper/GGXWDG_NGDP">GGXWDG_NGDP</a>. Last observation 2031-01-01; downloaded 2026-12-09.</li>
+<li>General government primary balance (IMF Fiscal Monitor) (% of GDP). Source: International Monetary Fund, Fiscal Monitor (DataMapper), <a href="https://www.imf.org/external/datamapper/GGXONLB_G01_GDP_PT">GGXONLB_G01_GDP_PT</a>. Last observation 2031-01-01; downloaded 2026-12-09.</li>
+<li>General government net lending/borrowing (WEO) (% of GDP). Source: International Monetary Fund, World Economic Outlook (DataMapper), <a href="https://www.imf.org/external/datamapper/GGXCNL_NGDP">GGXCNL_NGDP</a>. Last observation 2031-01-01; downloaded 2026-12-09.</li>
+<li>Real GDP growth (WEO) (%). Source: International Monetary Fund, World Economic Outlook (DataMapper), <a href="https://www.imf.org/external/datamapper/NGDP_RPCH">NGDP_RPCH</a>. Last observation 2031-01-01; downloaded 2026-12-09.</li>
+<li>Inflation, average consumer prices (WEO) (%). Source: International Monetary Fund, World Economic Outlook (DataMapper), <a href="https://www.imf.org/external/datamapper/PCPIPCH">PCPIPCH</a>. Last observation 2031-01-01; downloaded 2026-12-09.</li>
+<li>Reference: Atkeson, A. and Ohanian, L. (2001). Are Phillips curves useful for forecasting inflation? FRB Minneapolis Quarterly Review 25(1).</li>
+<li>Estimation sample starts in 1995. Frequency: annual; higher-frequency data are averaged over the period. Data are the latest vintage (not real-time).</li>
+</ol></div></div><div class="pane" id="tabs24-3" style="display:none"><details open><summary>Model description</summary><div class="md"><p><strong>Autoregressive model of order $p$</strong>, estimated by OLS:</p>
+<p>$$y_t = c + \sum_{i=1}^{p} \phi_i\, y_{t-i} + \varepsilon_t,\qquad \varepsilon_t \sim \text{i.i.d.}(0,\sigma^2).$$</p>
+<p>Forecasts are <strong>iterated</strong>: $\hat y_{T+h|T} = \hat c + \sum_i \hat\phi_i \hat y_{T+h-i|T}$, with
+$\hat y_{T+j|T}=y_{T+j}$ for $j\le 0$. The model is stationary if all roots of
+$1-\phi_1 z-\dots-\phi_p z^p$ lie outside the unit circle; then the forecast converges to
+$\mu = c/(1-\sum\phi_i)$. Bands use the MA($\infty$) weights $\psi_j$:
+$\operatorname{Var}_h = \sigma^2\sum_{j=0}^{h-1}\psi_j^2$ (parameter uncertainty ignored).
+Use the lag slider to see how $p$ changes the forecast; the table shows AIC and BIC
+for model selection.</p></div></details><div class="md"><p><strong>Sensitivity controls</strong></p></div><div class="cols"><div class="col"><div class="widget"><span>Lags p:</span> <b>2</b></div></div><div class="col"><div class="widget"><span>Select p by criterion (overrides slider):</span> <b>none</b></div></div></div><div class="chart"><div style="height:440px; width:100%;">                            <div id="a95a4e22-c156-4c63-8a20-321ba82efc5f" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("a95a4e22-c156-4c63-8a20-321ba82efc5f")) {                    Plotly.newPlot(                        "a95a4e22-c156-4c63-8a20-321ba82efc5f",                        [{"line":{"color":"#1f3b57","width":2},"name":"actual","x":["2010-01-01T00:00:00","2011-01-01T00:00:00","2012-01-01T00:00:00","2013-01-01T00:00:00","2014-01-01T00:00:00","2015-01-01T00:00:00","2016-01-01T00:00:00","2017-01-01T00:00:00","2018-01-01T00:00:00","2019-01-01T00:00:00","2020-01-01T00:00:00","2021-01-01T00:00:00","2022-01-01T00:00:00","2023-01-01T00:00:00","2024-01-01T00:00:00","2025-01-01T00:00:00"],"y":{"dtype":"f8","bdata":"zczMzMxMRUAzMzMzM3NFQM3MzMzMzEVAMzMzMzNzRUAzMzMzM3NFQM3MzMzMjEVAAAAAAAAARUAAAAAAAABFQM3MzMzMjERAAAAAAACAREBmZmZmZqZGQGZmZmZmpkVAmpmZmZmZQ0CamZmZmRlEQDMzMzMzM0RAzczMzMwMREA="},"type":"scatter"},{"line":{"color":"#8a9bb0","dash":"dot","width":1},"name":"fitted \u002f in-sample","x":["2010-01-01T00:00:00","2011-01-01T00:00:00","2012-01-01T00:00:00","2013-01-01T00:00:00","2014-01-01T00:00:00","2015-01-01T00:00:00","2016-01-01T00:00:00","2017-01-01T00:00:00","2018-01-01T00:00:00","2019-01-01T00:00:00","2020-01-01T00:00:00","2021-01-01T00:00:00","2022-01-01T00:00:00","2023-01-01T00:00:00","2024-01-01T00:00:00","2025-01-01T00:00:00"],"y":{"dtype":"f8","bdata":"YYOtD876RUA4Dq9IeDdFQPx9lcQReUVAeW9A+eDQRUB2iStlxmlFQKG09Sd7dEVABOrBY+GORUB\u002fk8kHoPpEQHogvvByC0VAQTCn46aUREChcaCbN5VEQNSF0SpVzkZAidSPupKERUA6d4mv+YVDQLLsuOGtSERAjS0bvshTREA="},"type":"scatter"},{"fill":"toself","fillcolor":"rgba(209,73,91,0.15)","hoverinfo":"skip","line":{"width":0},"mode":"lines","name":"90% band","x":["2025-01-01T00:00:00","2026-01-01T00:00:00","2027-01-01T00:00:00","2028-01-01T00:00:00","2029-01-01T00:00:00","2030-01-01T00:00:00","2031-01-01T00:00:00","2032-01-01T00:00:00","2033-01-01T00:00:00","2034-01-01T00:00:00","2035-01-01T00:00:00","2035-01-01T00:00:00","2034-01-01T00:00:00","2033-01-01T00:00:00","2032-01-01T00:00:00","2031-01-01T00:00:00","2030-01-01T00:00:00","2029-01-01T00:00:00","2028-01-01T00:00:00","2027-01-01T00:00:00","2026-01-01T00:00:00","2025-01-01T00:00:00"],"y":[40.1,44.12586603360437,46.050471581603894,47.370686264008064,48.34890880107045,49.10608692322774,49.70791888924278,50.19472928128497,50.59345565467348,50.923156532268465,51.197862677137984,32.770397785958835,32.81177853819471,32.881707567545824,32.991218133462546,33.15603210615735,33.399376745033926,33.757480011185066,34.29173645197618,35.12023599708914,36.51673148122811,40.1],"type":"scatter"},{"fill":"toself","fillcolor":"rgba(209,73,91,0.3)","hoverinfo":"skip","line":{"width":0},"mode":"lines","name":"68% band","x":["2025-01-01T00:00:00","2026-01-01T00:00:00","2027-01-01T00:00:00","2028-01-01T00:00:00","2029-01-01T00:00:00","2030-01-01T00:00:00","2031-01-01T00:00:00","2032-01-01T00:00:00","2033-01-01T00:00:00","2034-01-01T00:00:00","2035-01-01T00:00:00","2035-01-01T00:00:00","2034-01-01T00:00:00","2033-01-01T00:00:00","2032-01-01T00:00:00","2031-01-01T00:00:00","2030-01-01T00:00:00","2029-01-01T00:00:00","2028-01-01T00:00:00","2027-01-01T00:00:00","2026-01-01T00:00:00","2025-01-01T00:00:00"],"y":[40.1,42.62149243909924,43.88949549662597,44.78489590826596,45.46409187129879,46.00077187248512,46.435507126207774,46.793487297007474,47.09173204190328,47.342423582043914,47.55463736614608,36.413623096950744,36.39251148841927,36.38343118031603,36.39246011774004,36.42844386919236,36.50469179577655,36.642296940956726,36.87752680771829,37.28121208206707,38.021105075733246,40.1],"type":"scatter"},{"line":{"color":"#d1495b","width":2.5},"mode":"lines+markers","name":"forecast","x":["2025-01-01T00:00:00","2026-01-01T00:00:00","2027-01-01T00:00:00","2028-01-01T00:00:00","2029-01-01T00:00:00","2030-01-01T00:00:00","2031-01-01T00:00:00","2032-01-01T00:00:00","2033-01-01T00:00:00","2034-01-01T00:00:00","2035-01-01T00:00:00"],"y":[40.1,40.321298757416244,40.58535378934652,40.831211357992125,41.05319440612776,41.252731834130834,41.431975497700066,41.59297370737376,41.737581611109654,41.86746753523159,41.98413023154841],"type":"scatter"},{"line":{"color":"#2a9d8f","dash":"dash"},"name":"IMF WEO projection","x":["2010-01-01T00:00:00","2011-01-01T00:00:00","2012-01-01T00:00:00","2013-01-01T00:00:00","2014-01-01T00:00:00","2015-01-01T00:00:00","2016-01-01T00:00:00","2017-01-01T00:00:00","2018-01-01T00:00:00","2019-01-01T00:00:00","2020-01-01T00:00:00","2021-01-01T00:00:00","2022-01-01T00:00:00","2023-01-01T00:00:00","2024-01-01T00:00:00","2025-01-01T00:00:00","2026-01-01T00:00:00","2027-01-01T00:00:00","2028-01-01T00:00:00","2029-01-01T00:00:00","2030-01-01T00:00:00","2031-01-01T00:00:00"],"y":{"dtype":"f8","bdata":"zczMzMxMRUAzMzMzM3NFQM3MzMzMzEVAMzMzMzNzRUAzMzMzM3NFQM3MzMzMjEVAAAAAAAAARUAAAAAAAABFQM3MzMzMjERAAAAAAACAREBmZmZmZqZGQGZmZmZmpkVAmpmZmZmZQ0CamZmZmRlEQDMzMzMzM0RAzczMzMwMREBmZmZmZiZDQGZmZmZm5kJAzczMzMyMQkAAAAAAAIBCQJqZmZmZGUJAMzMzMzPzQUA="},"type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"margin":{"t":50,"b":10},"legend":{"orientation":"h","y":-0.15},"title":{"text":"Switzerland: government debt (% of GDP): AR(p)"},"height":440,"hovermode":"x unified"},                        {"displaylogo": false, "responsive": true}                    )                };            </script>        </div></div><div class="cols"><div class="col"><div class="md"><p><strong>Forecast</strong></p></div><div class="tblwrap"><table class="dataframe tbl">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>forecast</th>
+      <th>q5</th>
+      <th>q16</th>
+      <th>q84</th>
+      <th>q95</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>2026</th>
+      <td>40.32</td>
+      <td>36.52</td>
+      <td>38.02</td>
+      <td>42.62</td>
+      <td>44.13</td>
+    </tr>
+    <tr>
+      <th>2027</th>
+      <td>40.59</td>
+      <td>35.12</td>
+      <td>37.28</td>
+      <td>43.89</td>
+      <td>46.05</td>
+    </tr>
+    <tr>
+      <th>2028</th>
+      <td>40.83</td>
+      <td>34.29</td>
+      <td>36.88</td>
+      <td>44.78</td>
+      <td>47.37</td>
+    </tr>
+    <tr>
+      <th>2029</th>
+      <td>41.05</td>
+      <td>33.76</td>
+      <td>36.64</td>
+      <td>45.46</td>
+      <td>48.35</td>
+    </tr>
+    <tr>
+      <th>2030</th>
+      <td>41.25</td>
+      <td>33.4</td>
+      <td>36.5</td>
+      <td>46</td>
+      <td>49.11</td>
+    </tr>
+    <tr>
+      <th>2031</th>
+      <td>41.43</td>
+      <td>33.16</td>
+      <td>36.43</td>
+      <td>46.44</td>
+      <td>49.71</td>
+    </tr>
+    <tr>
+      <th>2032</th>
+      <td>41.59</td>
+      <td>32.99</td>
+      <td>36.39</td>
+      <td>46.79</td>
+      <td>50.19</td>
+    </tr>
+    <tr>
+      <th>2033</th>
+      <td>41.74</td>
+      <td>32.88</td>
+      <td>36.38</td>
+      <td>47.09</td>
+      <td>50.59</td>
+    </tr>
+    <tr>
+      <th>2034</th>
+      <td>41.87</td>
+      <td>32.81</td>
+      <td>36.39</td>
+      <td>47.34</td>
+      <td>50.92</td>
+    </tr>
+    <tr>
+      <th>2035</th>
+      <td>41.98</td>
+      <td>32.77</td>
+      <td>36.41</td>
+      <td>47.55</td>
+      <td>51.2</td>
+    </tr>
+  </tbody>
+</table></div></div><div class="col"><div class="md"><p><strong>Coefficients</strong></p></div><div class="tblwrap"><table class="dataframe tbl">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>coef</th>
+      <th>std err</th>
+      <th>t</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>const</th>
+      <td>3.796</td>
+      <td>3.732</td>
+      <td>1.017</td>
+    </tr>
+    <tr>
+      <th>y(t-1)</th>
+      <td>1.031</td>
+      <td>0.183</td>
+      <td>5.648</td>
+    </tr>
+    <tr>
+      <th>y(t-2)</th>
+      <td>-0.119</td>
+      <td>0.186</td>
+      <td>-0.642</td>
+    </tr>
+  </tbody>
+</table></div><div class="md"><p><strong>Diagnostics</strong></p></div><div class="tblwrap"><table class="dataframe tbl">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>value</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>p</th>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>AIC</th>
+      <td>138.934</td>
+    </tr>
+    <tr>
+      <th>BIC</th>
+      <td>144.404</td>
+    </tr>
+    <tr>
+      <th>sigma</th>
+      <td>2.313</td>
+    </tr>
+    <tr>
+      <th>min |root| (&gt;1 = stationary)</th>
+      <td>1.113</td>
+    </tr>
+    <tr>
+      <th>T</th>
+      <td>31</td>
+    </tr>
+  </tbody>
+</table></div></div></div><div class="md"><hr /></div><div class="caption"><p><strong>Sources and notes</strong></p></div><div class="caption"><ol>
+<li>General government gross debt (WEO) (% of GDP). Source: International Monetary Fund, World Economic Outlook (DataMapper), <a href="https://www.imf.org/external/datamapper/GGXWDG_NGDP">GGXWDG_NGDP</a>. Last observation 2031-01-01; downloaded 2026-12-09.</li>
+<li>General government primary balance (IMF Fiscal Monitor) (% of GDP). Source: International Monetary Fund, Fiscal Monitor (DataMapper), <a href="https://www.imf.org/external/datamapper/GGXONLB_G01_GDP_PT">GGXONLB_G01_GDP_PT</a>. Last observation 2031-01-01; downloaded 2026-12-09.</li>
+<li>General government net lending/borrowing (WEO) (% of GDP). Source: International Monetary Fund, World Economic Outlook (DataMapper), <a href="https://www.imf.org/external/datamapper/GGXCNL_NGDP">GGXCNL_NGDP</a>. Last observation 2031-01-01; downloaded 2026-12-09.</li>
+<li>Real GDP growth (WEO) (%). Source: International Monetary Fund, World Economic Outlook (DataMapper), <a href="https://www.imf.org/external/datamapper/NGDP_RPCH">NGDP_RPCH</a>. Last observation 2031-01-01; downloaded 2026-12-09.</li>
+<li>Inflation, average consumer prices (WEO) (%). Source: International Monetary Fund, World Economic Outlook (DataMapper), <a href="https://www.imf.org/external/datamapper/PCPIPCH">PCPIPCH</a>. Last observation 2031-01-01; downloaded 2026-12-09.</li>
+<li>Estimation sample starts in 1995. Frequency: annual; higher-frequency data are averaged over the period. Data are the latest vintage (not real-time).</li>
+</ol></div></div><div class="pane" id="tabs24-4" style="display:none"><details open><summary>Model description</summary><div class="md"><p><strong>ARIMA$(p,d,q)$</strong> (Box-Jenkins), estimated by maximum likelihood (state space,
+Kalman filter):</p>
+<p>$$\phi(L)\,(1-L)^d\, y_t = c + \theta(L)\,\varepsilon_t,\quad
+\phi(L)=1-\sum_{i=1}^{p}\phi_iL^i,\quad \theta(L)=1+\sum_{j=1}^{q}\theta_jL^j,$$</p>
+<p>with $\varepsilon_t\sim\mathcal N(0,\sigma^2)$ and $L$ the lag operator. $d=1$ models a
+unit root (shocks are permanent; $c$ is then a drift; $c=0$ when $d=2$); $d=0$
+models a stationary series that returns to its mean. The MA part captures short-lived shocks with few parameters. Bands are the
+Gaussian prediction intervals from the state-space model.</p></div></details><div class="md"><p><strong>Sensitivity controls</strong></p></div><div class="cols"><div class="col"><div class="widget"><span>AR order p:</span> <b>1</b></div></div><div class="col"><div class="widget"><span>Differences d:</span> <b>0</b></div></div><div class="col"><div class="widget"><span>MA order q:</span> <b>1</b></div></div></div><div class="chart"><div style="height:440px; width:100%;">                            <div id="b72a3d45-e1af-47f5-984f-29861ac3f86e" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("b72a3d45-e1af-47f5-984f-29861ac3f86e")) {                    Plotly.newPlot(                        "b72a3d45-e1af-47f5-984f-29861ac3f86e",                        [{"line":{"color":"#1f3b57","width":2},"name":"actual","x":["2010-01-01T00:00:00","2011-01-01T00:00:00","2012-01-01T00:00:00","2013-01-01T00:00:00","2014-01-01T00:00:00","2015-01-01T00:00:00","2016-01-01T00:00:00","2017-01-01T00:00:00","2018-01-01T00:00:00","2019-01-01T00:00:00","2020-01-01T00:00:00","2021-01-01T00:00:00","2022-01-01T00:00:00","2023-01-01T00:00:00","2024-01-01T00:00:00","2025-01-01T00:00:00"],"y":{"dtype":"f8","bdata":"zczMzMxMRUAzMzMzM3NFQM3MzMzMzEVAMzMzMzNzRUAzMzMzM3NFQM3MzMzMjEVAAAAAAAAARUAAAAAAAABFQM3MzMzMjERAAAAAAACAREBmZmZmZqZGQGZmZmZmpkVAmpmZmZmZQ0CamZmZmRlEQDMzMzMzM0RAzczMzMwMREA="},"type":"scatter"},{"line":{"color":"#8a9bb0","dash":"dot","width":1},"name":"fitted \u002f in-sample","x":["2010-01-01T00:00:00","2011-01-01T00:00:00","2012-01-01T00:00:00","2013-01-01T00:00:00","2014-01-01T00:00:00","2015-01-01T00:00:00","2016-01-01T00:00:00","2017-01-01T00:00:00","2018-01-01T00:00:00","2019-01-01T00:00:00","2020-01-01T00:00:00","2021-01-01T00:00:00","2022-01-01T00:00:00","2023-01-01T00:00:00","2024-01-01T00:00:00","2025-01-01T00:00:00"],"y":{"dtype":"f8","bdata":"dhUQ8g0aRkC42+C6JWFFQPJU0FcXpUVAbNGAtUH3RUBK+Va5Io5FQF4Vwhk2nkVA\u002fAR3jTK2RUBksImhFSFFQIohyT7jN0VAbnL0bma9RECOuJnK6MJEQGSNf8Wf+kZAUkKDXFybRUBu4rUV97JDQKIgaT7ggURAYjWKtK18REA="},"type":"scatter"},{"fill":"toself","fillcolor":"rgba(209,73,91,0.15)","hoverinfo":"skip","line":{"width":0},"mode":"lines","name":"90% band","x":["2025-01-01T00:00:00","2026-01-01T00:00:00","2027-01-01T00:00:00","2028-01-01T00:00:00","2029-01-01T00:00:00","2030-01-01T00:00:00","2031-01-01T00:00:00","2032-01-01T00:00:00","2033-01-01T00:00:00","2034-01-01T00:00:00","2035-01-01T00:00:00","2035-01-01T00:00:00","2034-01-01T00:00:00","2033-01-01T00:00:00","2032-01-01T00:00:00","2031-01-01T00:00:00","2030-01-01T00:00:00","2029-01-01T00:00:00","2028-01-01T00:00:00","2027-01-01T00:00:00","2026-01-01T00:00:00","2025-01-01T00:00:00"],"y":[40.1,44.425614939587305,46.70502113095199,48.253188766480314,49.41676454654719,50.32896252823184,51.06124517587524,51.65827226009171,52.15046951101168,52.55971854313254,52.90233908989393,35.681061880148995,35.56623500641816,35.45569504239886,35.35726572422007,35.28317482264655,35.252878584720946,35.298572361439064,35.477555528947,35.906948890618104,36.915112681949246,40.1],"type":"scatter"},{"fill":"toself","fillcolor":"rgba(209,73,91,0.3)","hoverinfo":"skip","line":{"width":0},"mode":"lines","name":"68% band","x":["2025-01-01T00:00:00","2026-01-01T00:00:00","2027-01-01T00:00:00","2028-01-01T00:00:00","2029-01-01T00:00:00","2030-01-01T00:00:00","2031-01-01T00:00:00","2032-01-01T00:00:00","2033-01-01T00:00:00","2034-01-01T00:00:00","2035-01-01T00:00:00","2035-01-01T00:00:00","2034-01-01T00:00:00","2033-01-01T00:00:00","2032-01-01T00:00:00","2031-01-01T00:00:00","2030-01-01T00:00:00","2029-01-01T00:00:00","2028-01-01T00:00:00","2027-01-01T00:00:00","2026-01-01T00:00:00","2025-01-01T00:00:00"],"y":[40.1,42.94074156797195,44.57017456750882,45.727365998682735,46.62550945975252,47.34832623680527,47.94182177124786,48.435461094429954,48.84980795693832,49.20000033400885,49.49758464381797,39.08581632622496,38.92595321554185,38.756356596472216,38.58007688988182,38.40259822727394,38.23351487614752,38.089827448233734,38.00337829674458,38.04179545406128,38.39998605356461,40.1],"type":"scatter"},{"line":{"color":"#d1495b","width":2.5},"mode":"lines+markers","name":"forecast","x":["2025-01-01T00:00:00","2026-01-01T00:00:00","2027-01-01T00:00:00","2028-01-01T00:00:00","2029-01-01T00:00:00","2030-01-01T00:00:00","2031-01-01T00:00:00","2032-01-01T00:00:00","2033-01-01T00:00:00","2034-01-01T00:00:00","2035-01-01T00:00:00"],"y":[40.1,40.67036381076828,41.30598501078505,41.86537214771366,42.35766845399313,42.790920556476394,43.1722099992609,43.50776899215589,43.80308227670527,44.06297677477535,44.291700485021465],"type":"scatter"},{"line":{"color":"#2a9d8f","dash":"dash"},"name":"IMF WEO projection","x":["2010-01-01T00:00:00","2011-01-01T00:00:00","2012-01-01T00:00:00","2013-01-01T00:00:00","2014-01-01T00:00:00","2015-01-01T00:00:00","2016-01-01T00:00:00","2017-01-01T00:00:00","2018-01-01T00:00:00","2019-01-01T00:00:00","2020-01-01T00:00:00","2021-01-01T00:00:00","2022-01-01T00:00:00","2023-01-01T00:00:00","2024-01-01T00:00:00","2025-01-01T00:00:00","2026-01-01T00:00:00","2027-01-01T00:00:00","2028-01-01T00:00:00","2029-01-01T00:00:00","2030-01-01T00:00:00","2031-01-01T00:00:00"],"y":{"dtype":"f8","bdata":"zczMzMxMRUAzMzMzM3NFQM3MzMzMzEVAMzMzMzNzRUAzMzMzM3NFQM3MzMzMjEVAAAAAAAAARUAAAAAAAABFQM3MzMzMjERAAAAAAACAREBmZmZmZqZGQGZmZmZmpkVAmpmZmZmZQ0CamZmZmRlEQDMzMzMzM0RAzczMzMwMREBmZmZmZiZDQGZmZmZm5kJAzczMzMyMQkAAAAAAAIBCQJqZmZmZGUJAMzMzMzPzQUA="},"type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"margin":{"t":50,"b":10},"legend":{"orientation":"h","y":-0.15},"title":{"text":"Switzerland: government debt (% of GDP): ARIMA(p,d,q)"},"height":440,"hovermode":"x unified"},                        {"displaylogo": false, "responsive": true}                    )                };            </script>        </div></div><div class="cols"><div class="col"><div class="md"><p><strong>Forecast</strong></p></div><div class="tblwrap"><table class="dataframe tbl">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>forecast</th>
+      <th>q5</th>
+      <th>q16</th>
+      <th>q84</th>
+      <th>q95</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>2026</th>
+      <td>40.67</td>
+      <td>36.92</td>
+      <td>38.4</td>
+      <td>42.94</td>
+      <td>44.43</td>
+    </tr>
+    <tr>
+      <th>2027</th>
+      <td>41.31</td>
+      <td>35.91</td>
+      <td>38.04</td>
+      <td>44.57</td>
+      <td>46.71</td>
+    </tr>
+    <tr>
+      <th>2028</th>
+      <td>41.87</td>
+      <td>35.48</td>
+      <td>38</td>
+      <td>45.73</td>
+      <td>48.25</td>
+    </tr>
+    <tr>
+      <th>2029</th>
+      <td>42.36</td>
+      <td>35.3</td>
+      <td>38.09</td>
+      <td>46.63</td>
+      <td>49.42</td>
+    </tr>
+    <tr>
+      <th>2030</th>
+      <td>42.79</td>
+      <td>35.25</td>
+      <td>38.23</td>
+      <td>47.35</td>
+      <td>50.33</td>
+    </tr>
+    <tr>
+      <th>2031</th>
+      <td>43.17</td>
+      <td>35.28</td>
+      <td>38.4</td>
+      <td>47.94</td>
+      <td>51.06</td>
+    </tr>
+    <tr>
+      <th>2032</th>
+      <td>43.51</td>
+      <td>35.36</td>
+      <td>38.58</td>
+      <td>48.44</td>
+      <td>51.66</td>
+    </tr>
+    <tr>
+      <th>2033</th>
+      <td>43.8</td>
+      <td>35.46</td>
+      <td>38.76</td>
+      <td>48.85</td>
+      <td>52.15</td>
+    </tr>
+    <tr>
+      <th>2034</th>
+      <td>44.06</td>
+      <td>35.57</td>
+      <td>38.93</td>
+      <td>49.2</td>
+      <td>52.56</td>
+    </tr>
+    <tr>
+      <th>2035</th>
+      <td>44.29</td>
+      <td>35.68</td>
+      <td>39.09</td>
+      <td>49.5</td>
+      <td>52.9</td>
+    </tr>
+  </tbody>
+</table></div></div><div class="col"><div class="md"><p><strong>Coefficients</strong></p></div><div class="tblwrap"><table class="dataframe tbl">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>coef</th>
+      <th>std err</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>intercept</th>
+      <td>5.513</td>
+      <td>4.329</td>
+    </tr>
+    <tr>
+      <th>ar.L1</th>
+      <td>0.88</td>
+      <td>0.089</td>
+    </tr>
+    <tr>
+      <th>ma.L1</th>
+      <td>0.153</td>
+      <td>0.221</td>
+    </tr>
+    <tr>
+      <th>sigma2</th>
+      <td>5.212</td>
+      <td>1.095</td>
+    </tr>
+  </tbody>
+</table></div><div class="md"><p><strong>Diagnostics</strong></p></div><div class="tblwrap"><table class="dataframe tbl">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>value</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>AIC</th>
+      <td>148.921</td>
+    </tr>
+    <tr>
+      <th>BIC</th>
+      <td>154.657</td>
+    </tr>
+    <tr>
+      <th>log-likelihood</th>
+      <td>-70.461</td>
+    </tr>
+    <tr>
+      <th>T</th>
+      <td>31</td>
+    </tr>
+  </tbody>
+</table></div></div></div><div class="md"><hr /></div><div class="caption"><p><strong>Sources and notes</strong></p></div><div class="caption"><ol>
+<li>General government gross debt (WEO) (% of GDP). Source: International Monetary Fund, World Economic Outlook (DataMapper), <a href="https://www.imf.org/external/datamapper/GGXWDG_NGDP">GGXWDG_NGDP</a>. Last observation 2031-01-01; downloaded 2026-12-09.</li>
+<li>General government primary balance (IMF Fiscal Monitor) (% of GDP). Source: International Monetary Fund, Fiscal Monitor (DataMapper), <a href="https://www.imf.org/external/datamapper/GGXONLB_G01_GDP_PT">GGXONLB_G01_GDP_PT</a>. Last observation 2031-01-01; downloaded 2026-12-09.</li>
+<li>General government net lending/borrowing (WEO) (% of GDP). Source: International Monetary Fund, World Economic Outlook (DataMapper), <a href="https://www.imf.org/external/datamapper/GGXCNL_NGDP">GGXCNL_NGDP</a>. Last observation 2031-01-01; downloaded 2026-12-09.</li>
+<li>Real GDP growth (WEO) (%). Source: International Monetary Fund, World Economic Outlook (DataMapper), <a href="https://www.imf.org/external/datamapper/NGDP_RPCH">NGDP_RPCH</a>. Last observation 2031-01-01; downloaded 2026-12-09.</li>
+<li>Inflation, average consumer prices (WEO) (%). Source: International Monetary Fund, World Economic Outlook (DataMapper), <a href="https://www.imf.org/external/datamapper/PCPIPCH">PCPIPCH</a>. Last observation 2031-01-01; downloaded 2026-12-09.</li>
+<li>Estimation sample starts in 1995. Frequency: annual; higher-frequency data are averaged over the period. Data are the latest vintage (not real-time).</li>
+</ol></div></div><div class="pane" id="tabs24-5" style="display:none"><div class="md"><p><strong>Pseudo out-of-sample comparison.</strong> For each origin $T$ in the last $N$ periods, each model is
+estimated with data up to $T$ only and forecasts $T+1,\dots,T+h$. The table shows the root mean
+squared error $\text{RMSE}_h = \sqrt{\frac1N\sum_T (y_{T+h}-\hat y_{T+h|T})^2}$ and the ratio to the
+random walk (&lt; 1 = better than the random walk). The Diebold-Mariano test checks whether the
+difference to the random walk is significant. The models use the settings from their tabs.</p></div><div class="widget"><span>Models:</span> <b>Random walk, AR(p), Debt dynamics (DSA)</b></div><div class="widget"><span>Number of forecast origins N:</span> <b>20</b></div><div class="box info"><p>Back-tests re-estimate each model N times. This needs the interactive app (streamlit run app/main.py).</p></div><div class="md"><hr /></div><div class="caption"><p><strong>Sources and notes</strong></p></div><div class="caption"><ol>
+<li>General government gross debt (WEO) (% of GDP). Source: International Monetary Fund, World Economic Outlook (DataMapper), <a href="https://www.imf.org/external/datamapper/GGXWDG_NGDP">GGXWDG_NGDP</a>. Last observation 2031-01-01; downloaded 2026-12-09.</li>
+<li>General government primary balance (IMF Fiscal Monitor) (% of GDP). Source: International Monetary Fund, Fiscal Monitor (DataMapper), <a href="https://www.imf.org/external/datamapper/GGXONLB_G01_GDP_PT">GGXONLB_G01_GDP_PT</a>. Last observation 2031-01-01; downloaded 2026-12-09.</li>
+<li>General government net lending/borrowing (WEO) (% of GDP). Source: International Monetary Fund, World Economic Outlook (DataMapper), <a href="https://www.imf.org/external/datamapper/GGXCNL_NGDP">GGXCNL_NGDP</a>. Last observation 2031-01-01; downloaded 2026-12-09.</li>
+<li>Real GDP growth (WEO) (%). Source: International Monetary Fund, World Economic Outlook (DataMapper), <a href="https://www.imf.org/external/datamapper/NGDP_RPCH">NGDP_RPCH</a>. Last observation 2031-01-01; downloaded 2026-12-09.</li>
+<li>Inflation, average consumer prices (WEO) (%). Source: International Monetary Fund, World Economic Outlook (DataMapper), <a href="https://www.imf.org/external/datamapper/PCPIPCH">PCPIPCH</a>. Last observation 2031-01-01; downloaded 2026-12-09.</li>
+</ol></div></div></div></main></body></html>

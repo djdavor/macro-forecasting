@@ -1,0 +1,167 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Overview - Macro forecasting lab</title>
+<script src="assets/plotly.min.js"></script>
+<script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'}};</script>
+<script async src="assets/tex-svg.js"></script>
+<style>
+body{font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;margin:0;color:#1d2733;background:#fafbfc}
+header{background:#1f3b57;color:#fff;padding:10px 24px;position:sticky;top:0;z-index:10}
+header a{color:#dfe8f1;margin-right:16px;text-decoration:none;font-size:14px}header a.on{color:#fff;font-weight:600;border-bottom:2px solid #d1495b}
+.sub{background:#eef2f6;padding:8px 24px;font-size:13px}.sub a{margin-right:14px;color:#1f3b57}.sub a.on{font-weight:700}
+main{max-width:1250px;margin:0 auto;padding:16px 24px 60px}
+h1{font-size:30px;margin:12px 0 4px}h3{margin-top:22px}
+.caption{color:#5b6b7c;font-size:13px}.caption p{margin:4px 0}
+.banner{background:#fff6e5;border:1px solid #f0d9a8;padding:8px 12px;border-radius:6px;font-size:13px;margin:10px 0}
+.settings{background:#f1f4f7;border-radius:6px;padding:8px 12px;margin:10px 0;font-size:13px;display:flex;flex-wrap:wrap;gap:4px 18px}
+.widget{font-size:13px;margin:2px 0}.widget span{color:#5b6b7c}
+.tabbar{display:flex;flex-wrap:wrap;border-bottom:1px solid #d5dde5;margin:12px 0}
+.tab{background:none;border:none;padding:8px 12px;cursor:pointer;font-size:14px;color:#33475b}
+.tab.active{color:#d1495b;border-bottom:2px solid #d1495b;font-weight:600}
+.cols{display:flex;gap:20px;flex-wrap:wrap}.col{flex:1;min-width:320px}
+details{background:#fff;border:1px solid #e1e7ee;border-radius:6px;padding:6px 14px;margin:8px 0}
+summary{cursor:pointer;font-weight:600;font-size:14px}
+.tblwrap{overflow-x:auto;margin:6px 0 14px}table{border-collapse:collapse;font-size:12.5px;background:#fff}
+th,td{border-bottom:1px solid #e6ebf0;padding:4px 10px;text-align:right}th{background:#f3f6f9}
+.box{padding:8px 12px;border-radius:6px;margin:8px 0;font-size:13px}.info{background:#eaf3fb}.warn{background:#fff6e5}.err{background:#fdecee}
+.metric{display:inline-block;margin-right:30px}.ml{font-size:13px;color:#5b6b7c}.mv{font-size:28px}.md2{font-size:13px;color:#2a9d8f}
+.chart{background:#fff;margin:6px 0}
+hr{border:none;border-top:1px solid #dde3e9;margin:22px 0 8px}
+</style><script>
+function showTab(g,i,b){var k=0,p;while((p=document.getElementById(g+'-'+k))){p.style.display=(k==i)?'block':'none';k++;}
+var bs=b.parentNode.children;for(var j=0;j<bs.length;j++)bs[j].classList.remove('active');b.classList.add('active');
+var pane=document.getElementById(g+'-'+i);pane.querySelectorAll('.js-plotly-plot').forEach(function(d){Plotly.Plots.resize(d);});
+if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([pane]);}
+</script></head><body><header><a href="index.html" class="on">Overview</a><a href="growth.html" class="">Growth</a><a href="inflation.html" class="">Inflation</a><a href="rates.html" class="">Rates and markets</a><a href="policy.html" class="">Central bank policy</a><a href="fiscal.html" class="">Fiscal policy</a><a href="scenarios.html" class="">Macro scenarios</a><a href="trends.html" class="">Structural trends</a><a href="papers.html" class="">Papers</a><a href="data_status.html" class="">Data status</a></header><main>
+<div class="banner">Static version with the default settings (exported 2026-12-09 09:45 UTC; data snapshot 2026-12-09T08:11).
+For the interactive app with sliders and back-tests, run <code>streamlit run app/main.py</code> (see the README).</div>
+<h1>Macro forecasting lab</h1><div class="md"><p>This app downloads <strong>public</strong> macroeconomic and financial data and estimates common forecasting
+models for the <strong>euro area, the United States and Switzerland</strong>.</p>
+<p><strong>How to use it</strong>
+1. Select a page in the top bar (<em>Growth</em>, <em>Inflation</em>, <em>Rates and markets</em>, <em>Central bank policy</em>, <em>Fiscal policy</em>).
+2. In the sidebar, select the variable, the forecast horizon and the estimation sample.
+3. Each model has its own tab: a formal description, sensitivity controls (lags, priors, scenario shifts),
+   the forecast with 68% and 90% bands, estimation tables and the data sources.
+4. The <em>Compare models</em> tab runs a pseudo out-of-sample back-test (RMSE, Diebold-Mariano test).
+5. The <em>Dashboards</em> show official projections and scenarios (ECB, SPF, IMF, OECD, sell-side) and long-term
+   structural trends (demography, technology, climate, insurance investment).</p></div><h3>Models in the registry</h3><div class="tblwrap"><table class="dataframe tbl">
+  <thead>
+    <tr style="text-align: right;">
+      <th>model</th>
+      <th>key</th>
+      <th>family</th>
+      <th>uses other variables</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Historical mean</td>
+      <td>mean</td>
+      <td>Benchmark</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <td>Random walk</td>
+      <td>rw</td>
+      <td>Benchmark</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <td>Elastic net (LASSO / ridge)</td>
+      <td>enet</td>
+      <td>Machine learning</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <td>Gradient boosting</td>
+      <td>gbm</td>
+      <td>Machine learning</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <td>Quantile random forest</td>
+      <td>qrf</td>
+      <td>Machine learning</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <td>Random forest</td>
+      <td>rf</td>
+      <td>Machine learning</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <td>Bayesian VAR (Minnesota)</td>
+      <td>bvar</td>
+      <td>Multivariate</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <td>VAR(p)</td>
+      <td>var</td>
+      <td>Multivariate</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <td>Debt dynamics (DSA)</td>
+      <td>debt</td>
+      <td>Structural</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <td>Estimated reaction function</td>
+      <td>reaction</td>
+      <td>Structural</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <td>Growth-at-risk (quantile regression)</td>
+      <td>gar</td>
+      <td>Structural</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <td>Phillips curve</td>
+      <td>phillips</td>
+      <td>Structural</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <td>Taylor rule (calibrated)</td>
+      <td>taylor</td>
+      <td>Structural</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <td>AR(p)</td>
+      <td>ar</td>
+      <td>Time series</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <td>ARIMA(p,d,q)</td>
+      <td>arima</td>
+      <td>Time series</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <td>Exponential smoothing</td>
+      <td>ets</td>
+      <td>Time series</td>
+      <td>False</td>
+    </tr>
+    <tr>
+      <td>Dynamic Nelson-Siegel</td>
+      <td>dns</td>
+      <td>Yield curve</td>
+      <td>False</td>
+    </tr>
+  </tbody>
+</table></div><h3>How to extend the project</h3><div class="md"><ul>
+<li><strong>New data series:</strong> add an entry to <code>config/catalog.yaml</code> (source, key, label, unit, provider, url) and run
+  <code>python scripts/fetch_data.py &lt;id&gt;</code>. A new provider is one function in <code>mf/data/sources/__init__.py</code>.</li>
+<li><strong>New variable:</strong> add an item under <code>variables:</code> in <code>config/topics/&lt;topic&gt;.yaml</code> (target series, transform,
+  other variables with their <em>roles</em>, list of model keys).</li>
+<li><strong>New topic page:</strong> add <code>config/topics/&lt;name&gt;.yaml</code> and a 3-line file in <code>app/views/</code>, then one line in <code>app/main.py</code>.</li>
+<li><strong>New model:</strong> subclass <code>Model</code> in <code>mf/models/</code>, decorate it with <code>@register</code>, declare its <code>params()</code>
+  (they become the sliders) and write <code>description</code> in Markdown/LaTeX. Add a test in <code>tests/</code>.</li>
+</ul></div><div class="caption"><p>Data snapshot: 2026-12-09T08:11:26+00:00. See <em>Data status</em> for each series.</p></div></main></body></html>
