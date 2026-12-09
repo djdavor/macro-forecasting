@@ -1,0 +1,62 @@
+title: Rates and markets
+freq: Q
+horizon: 8
+intro: >
+  Government bond yields, the yield curve, credit spreads and exchange rates (quarterly averages).
+  The dynamic Nelson-Siegel model uses the full curve.
+variables:
+  - key: us_y10
+    label: US 10-year Treasury yield
+    y: {id: us_y10}
+    curve: {group: us_curve}
+    exog:
+      short_rate: {id: us_ffr}
+      inflation: {id: us_core_pce, transform: yoy}
+      term_premium: {id: us_tp10}
+    models: [rw, ar, arima, dns, var, bvar, enet, rf, gbm]
+  - key: ea_y10
+    label: Euro area 10-year AAA spot yield
+    y: {id: ea_y10}
+    curve: {group: ea_curve}
+    exog:
+      short_rate: {id: ea_dfr}
+      inflation: {id: ea_hicp_yoy}
+      us_10y: {id: us_y10}
+    models: [rw, ar, arima, dns, var, bvar, enet, rf, gbm]
+  - key: ch_y10
+    label: Swiss 10-year Confederation yield
+    y: {id: ch_curve, column: "10J"}
+    curve: {id: ch_curve}
+    exog:
+      short_rate: {id: ch_saron}
+      ea_10y: {id: ea_y10}
+    models: [rw, ar, arima, dns, var, bvar, enet, rf, gbm]
+  - key: it_de_spread
+    label: Italy-Germany 10-year spread (BTP-Bund)
+    y: {id: it_y10, minus: {id: de_y10}}
+    exog:
+      ciss: {id: ea_ciss}
+      short_rate: {id: ea_dfr}
+    models: [rw, ar, arima, ets, var, bvar, enet, rf, gbm]
+  - key: us_baa
+    label: US corporate credit spread (Baa - 10y Treasury)
+    y: {id: us_baa}
+    exog:
+      vix: {id: us_vix}
+      nfci: {id: us_nfci}
+      unemployment: {id: us_unemp}
+    models: [rw, ar, arima, ets, var, bvar, enet, rf, gbm]
+  - key: eurusd
+    label: EUR/USD exchange rate
+    y: {id: us_eurusd}
+    exog:
+      rate_diff_2y: {id: us_y2, minus: {id: ea_y2}}
+      ciss: {id: ea_ciss}
+    models: [rw, ar, arima, ets, var, bvar, enet, rf, gbm]
+  - key: us_be10
+    label: US 10-year breakeven inflation
+    y: {id: us_be10}
+    exog:
+      cpi: {id: us_cpi, transform: yoy}
+      expectations: {id: us_mich}
+    models: [rw, ar, arima, ets, var, bvar, enet, rf, gbm]

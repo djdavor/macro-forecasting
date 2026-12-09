@@ -1,0 +1,7 @@
+title: "A guide to sellside year-ahead publications - 2027 edition"
+source: "TS Lombard. Special thanks to @MrMBrown (as noted in the original table)."
+notes:
+  - "core_pce_end26: US core PCE inflation in 2027Q4 (as labelled in the source: \"End '26 inflation*\", footnote: core PCE inflation in 2027Q4)."
+  - "Current rates when published (in brackets in the source): Fed 3.75, ECB 2.5, BoE 4.0, BoJ 1.25. S&P 500 7222, UST 10y 5.0, EUR/USD 1.09."
+  - "Hand-transcribed from an image of the table. HSBC S&P 500 = 'overweight', ING S&P 500 = '+10%' (no level given)."
+current: {fed: 3.75, ecb: 2.5, boe: 4.0, boj: 1.25, sp500: 7222, ust10: 5.0, eurusd: 1.09}

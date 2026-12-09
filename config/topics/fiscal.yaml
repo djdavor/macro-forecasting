@@ -1,0 +1,215 @@
+title: Fiscal policy
+freq: A
+horizon: 10
+actual_until: 2025
+intro: >
+  General government gross debt (% of GDP) and its drivers. Annual data. EU countries use
+  Eurostat EDP data; US and Switzerland use the IMF World Economic Outlook. The dashed line is
+  the IMF WEO projection for comparison.
+variables:
+- key: debt_ea20
+  label: 'Euro area: government debt (% of GDP)'
+  y:
+    id: es_fiscal
+    column: GD|EA20
+  exog:
+    pb:
+      id: es_fiscal
+      column: B9|EA20
+      plus:
+      - id: es_fiscal
+        column: D41PAY|EA20
+    interest:
+      id: es_fiscal
+      column: D41PAY|EA20
+    g_nom:
+      id: es_gdp_nom
+      column: EA20
+      transform: pct
+  models:
+  - debt
+  - rw
+  - ar
+  - arima
+- key: debt_de
+  label: 'Germany: government debt (% of GDP)'
+  y:
+    id: es_fiscal
+    column: GD|DE
+  exog:
+    pb:
+      id: es_fiscal
+      column: B9|DE
+      plus:
+      - id: es_fiscal
+        column: D41PAY|DE
+    interest:
+      id: es_fiscal
+      column: D41PAY|DE
+    g_nom:
+      id: es_gdp_nom
+      column: DE
+      transform: pct
+  overlay:
+    id: imf_debt
+    column: DEU
+    label: IMF WEO projection
+  models:
+  - debt
+  - rw
+  - ar
+  - arima
+- key: debt_fr
+  label: 'France: government debt (% of GDP)'
+  y:
+    id: es_fiscal
+    column: GD|FR
+  exog:
+    pb:
+      id: es_fiscal
+      column: B9|FR
+      plus:
+      - id: es_fiscal
+        column: D41PAY|FR
+    interest:
+      id: es_fiscal
+      column: D41PAY|FR
+    g_nom:
+      id: es_gdp_nom
+      column: FR
+      transform: pct
+  overlay:
+    id: imf_debt
+    column: FRA
+    label: IMF WEO projection
+  models:
+  - debt
+  - rw
+  - ar
+  - arima
+- key: debt_it
+  label: 'Italy: government debt (% of GDP)'
+  y:
+    id: es_fiscal
+    column: GD|IT
+  exog:
+    pb:
+      id: es_fiscal
+      column: B9|IT
+      plus:
+      - id: es_fiscal
+        column: D41PAY|IT
+    interest:
+      id: es_fiscal
+      column: D41PAY|IT
+    g_nom:
+      id: es_gdp_nom
+      column: IT
+      transform: pct
+  overlay:
+    id: imf_debt
+    column: ITA
+    label: IMF WEO projection
+  models:
+  - debt
+  - rw
+  - ar
+  - arima
+- key: debt_es
+  label: 'Spain: government debt (% of GDP)'
+  y:
+    id: es_fiscal
+    column: GD|ES
+  exog:
+    pb:
+      id: es_fiscal
+      column: B9|ES
+      plus:
+      - id: es_fiscal
+        column: D41PAY|ES
+    interest:
+      id: es_fiscal
+      column: D41PAY|ES
+    g_nom:
+      id: es_gdp_nom
+      column: ES
+      transform: pct
+  overlay:
+    id: imf_debt
+    column: ESP
+    label: IMF WEO projection
+  models:
+  - debt
+  - rw
+  - ar
+  - arima
+- key: debt_usa
+  label: 'United States: government debt (% of GDP)'
+  y:
+    id: imf_debt
+    column: USA
+  exog:
+    pb:
+      id: imf_pb
+      column: USA
+    interest:
+      id: imf_pb
+      column: USA
+      minus:
+        id: imf_balance
+        column: USA
+    g_nom:
+      id: imf_ngdp
+      column: USA
+      transform: pct
+      fallback:
+        combine: growth_product
+        of:
+        - id: imf_gdp
+          column: USA
+        - id: imf_infl
+          column: USA
+  overlay:
+    id: imf_debt
+    column: USA
+    label: IMF WEO projection
+  models:
+  - debt
+  - rw
+  - ar
+  - arima
+- key: debt_che
+  label: 'Switzerland: government debt (% of GDP)'
+  y:
+    id: imf_debt
+    column: CHE
+  exog:
+    pb:
+      id: imf_pb
+      column: CHE
+    interest:
+      id: imf_pb
+      column: CHE
+      minus:
+        id: imf_balance
+        column: CHE
+    g_nom:
+      id: imf_ngdp
+      column: CHE
+      transform: pct
+      fallback:
+        combine: growth_product
+        of:
+        - id: imf_gdp
+          column: CHE
+        - id: imf_infl
+          column: CHE
+  overlay:
+    id: imf_debt
+    column: CHE
+    label: IMF WEO projection
+  models:
+  - debt
+  - rw
+  - ar
+  - arima

@@ -1,0 +1,10 @@
+vintage: "2026-09"
+title: "ECB staff macroeconomic projections for the euro area, September 2026"
+url: "https://www.ecb.europa.eu/press/projections/html/ecb.projections202609_ecbstaff~8e340fc69d.en.html"
+published: "10 September 2026"
+cutoff: "Technical assumptions cut-off: 19 August 2026"
+notes:
+  - "Annual percentage changes, except the unemployment rate (% of labour force) and the technical assumptions (levels)."
+  - "Scenarios 'mild', 'adverse' and 'severe' as published in Table 1 of the projections."
+  - "Transcribed by hand from the ECB web page. Verify against the original before you use the numbers."
+  - "Next vintage: Eurosystem staff projections, December 2026. Add rows with vintage 2026-12 to static/ecb_projections.csv."

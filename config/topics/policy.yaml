@@ -1,0 +1,30 @@
+title: Central bank policy
+freq: Q
+horizon: 8
+intro: >
+  Policy rates and policy rules. Compare the rule prescriptions with the actual rate,
+  and with the sell-side calls for end-2027 (TS Lombard table, shown as dots).
+variables:
+  - key: ecb
+    label: ECB deposit facility rate
+    y: {id: ea_dfr}
+    exog:
+      inflation: {id: ea_hicp_yoy}
+      gap: {id: ea_gdp, transform: hp_gap}
+    sellside: ECB
+    models: [taylor, reaction, rw, ar, var, bvar, enet, rf]
+  - key: fed
+    label: Federal funds rate
+    y: {id: us_ffr}
+    exog:
+      inflation: {id: us_core_pce, transform: yoy}
+      gap: {id: us_gdp, transform: log100, minus: {id: us_gdp_pot, transform: log100}}
+    sellside: Fed
+    models: [taylor, reaction, rw, ar, var, bvar, enet, rf]
+  - key: snb
+    label: SNB policy rate
+    y: {id: cb_rates, column: CH}
+    exog:
+      inflation: {id: ch_cpi_yoy}
+      gap: {id: ch_gdp, transform: hp_gap}
+    models: [taylor, reaction, rw, ar, var, bvar, enet, rf]
